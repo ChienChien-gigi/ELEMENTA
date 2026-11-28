@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="ELEMENTA" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
@@ -33,7 +34,7 @@
   <meta name="twitter:image:alt" content="ELEMENTA 互動式 118 元素週期表與理化實驗室預覽圖" />
 
   <!-- Custom ELEMENTA SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23F4B942' stroke='%231A1A1A' stroke-width='4'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(-30 32 32)' fill='none' stroke='%231A1A1A' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(30 32 32)' fill='none' stroke='%231A1A1A' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%231A1A1A'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23F5C249' stroke='%231A1A1A' stroke-width='4'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(-30 32 32)' fill='none' stroke='%231A1A1A' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(30 32 32)' fill='none' stroke='%231A1A1A' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%231A1A1A'/%3E%3C/svg%3E" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -41,7 +42,7 @@
   <!-- Google Fonts: Inter & Noto Sans TC & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
 
   <!-- Early Theme & Language Bootloader (System Preference + localStorage, Default Light) -->
   <script>
@@ -85,7 +86,7 @@
             warmDarkCard: '#1F232B',
             warmDarkTile: '#292E38',
             warmDarkInk: '#F2EFE9',
-            amberGlow: '#F4B942',
+            amberGlow: '#F5C249',
           }
         }
       }
@@ -121,7 +122,7 @@
       --tile-bg: #292E38;
       --glass-bg: rgba(22, 24, 29, 0.92);
       --glass-border: rgba(242, 239, 233, 0.15);
-      --accent-amber: #F4B942;
+      --accent-amber: #F5C249;
     }
 
     /* Noun Project Uniform Icon Styling */
@@ -193,6 +194,23 @@
       border-color: var(--glass-border);
     }
 
+    /* Predictable box sizing keeps borders, outlines and padding inside each layout box. */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    /* Framed cards keep a small exterior breathing space so hard shadows/borders do not collide. */
+    .sketch-box,
+    .study-tool-card,
+    .scene-card,
+    .family-personality-card,
+    .character-card,
+    .lab-flask-card {
+      box-sizing: border-box;
+      min-width: 0;
+      max-width: 100%;
+      background-clip: padding-box;
+      margin: 2px 2px 4px;
+    }
+
     .sketch-box {
       background: var(--card-bg);
       border: 1.5px solid var(--border-ink);
@@ -205,6 +223,8 @@
 
     .tactile-btn {
       position: relative;
+      margin: 1px;
+      max-width: 100%;
       overflow: hidden;
       cursor: pointer;
       border-color: var(--border-ink);
@@ -216,7 +236,7 @@
       user-select: none;
     }
     .tactile-btn:hover {
-      transform: translateY(-1.5px) scale(1.02);
+      transform: translateY(-1px) scale(1.01);
       box-shadow: 0 6px 16px -4px rgba(244, 185, 66, 0.32), 2px 2.5px 0px var(--shadow-hard);
     }
     .tactile-btn:active {
@@ -224,17 +244,7 @@
       box-shadow: 0 1px 4px var(--shadow-soft), 1px 1px 0px var(--shadow-hard) !important;
     }
 
-    .ripple-wave {
-      position: absolute;
-      border-radius: 50%;
-      transform: scale(0);
-      animation: rippleAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      background-color: rgba(244, 185, 66, 0.45);
-      pointer-events: none;
-    }
-    @keyframes rippleAnim {
-      to { transform: scale(3.5); opacity: 0; }
-    }
+    /* Ripple animation removed: tactile feedback is a restrained press scale. */
 
     /* Sliding Pill Bottom Navigation */
     #nav-indicator {
@@ -243,7 +253,7 @@
       bottom: 6px;
       left: 6px;
       border-radius: 9999px;
-      background: linear-gradient(135deg, #F5C542 0%, #F4B942 100%);
+      background: linear-gradient(135deg, #F5C542 0%, #F5C249 100%);
       box-shadow: 0 4px 14px rgba(244, 185, 66, 0.42), inset 0 1px 0 rgba(255,255,255,0.5);
       transition: left 0.42s cubic-bezier(0.34, 1.4, 0.64, 1),
                   width 0.42s cubic-bezier(0.34, 1.4, 0.64, 1);
@@ -306,12 +316,12 @@
 
     .soft-highlighter-block {
       background: linear-gradient(135deg, rgba(255, 213, 79, 0.22) 0%, rgba(244, 185, 66, 0.32) 100%);
-      border-left: 4px solid #F4B942;
+      border-left: 4px solid #F5C249;
       box-shadow: 0 4px 20px rgba(244, 185, 66, 0.18);
     }
     html.dark .soft-highlighter-block {
       background: linear-gradient(135deg, rgba(244, 185, 66, 0.14) 0%, rgba(255, 213, 79, 0.20) 100%);
-      border-left: 4px solid #F4B942;
+      border-left: 4px solid #F5C249;
     }
 
     .spring-backdrop {
@@ -353,16 +363,32 @@
 
     .reveal-on-scroll {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(16px);
+      will-change: opacity, transform;
     }
     .reveal-on-scroll.is-visible {
       opacity: 1;
       transform: translateY(0);
+      animation: elementaRevealIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes elementaRevealIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Animation is visual only: it never captures pointer/touch input. */
+    .reveal-on-scroll { pointer-events: auto; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll,
+      .reveal-on-scroll.is-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        will-change: auto;
+      }
     }
 
     /* =======================================================================
-       5. SCOPED PINCH-TO-ZOOM PERIODIC TABLE VIEWPORT (50% - 180%)
+       5. SCOPED PINCH-TO-ZOOM PERIODIC TABLE VIEWPORT (10% - 100%)
        ======================================================================= */
     .ptable-viewport {
       overflow: auto;
@@ -426,7 +452,7 @@
       content: "";
       position: absolute;
       inset: -4px;
-      border: 3px solid #F4B942;
+      border: 3px solid #F5C249;
       border-radius: inherit;
       box-shadow: 0 0 0 5px rgba(244,185,66,.25), 0 0 20px rgba(244,185,66,.65);
       pointer-events: none;
@@ -438,7 +464,7 @@
       50% { opacity: 1; box-shadow: 0 0 0 7px rgba(244,185,66,.38), 0 0 24px rgba(244,185,66,.8); }
     }
     .lab-flask-card { transition: box-shadow .22s ease, background-color .22s ease; }
-    .lab-flask-card.drop-zone-active { outline: 2.5px dashed #F4B942; background-color: rgba(244,185,66,.18) !important; box-shadow: 0 0 0 5px rgba(244,185,66,.2), 0 0 24px rgba(244,185,66,.45); }
+    .lab-flask-card.drop-zone-active { outline: 2.5px dashed #F5C249; background-color: rgba(244,185,66,.18) !important; box-shadow: 0 0 0 5px rgba(244,185,66,.2), 0 0 24px rgba(244,185,66,.45); }
     .lab-flask-card.drop-pop { animation: flaskPop .42s cubic-bezier(.2,1.4,.4,1); }
     @keyframes flaskPop { 0% { transform: scale(.98); } 55% { transform: scale(1.035); } 100% { transform: scale(1); } }
     .quiz-feedback-pop { animation: quizPop .55s cubic-bezier(.2,1.5,.4,1); }
@@ -462,7 +488,7 @@
     .chem-ref-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:.55rem; }
     .chem-ref-item { padding:.7rem; border:1px solid var(--border-subtle); border-radius:.8rem; background:var(--tile-bg); }
     .timed-bar-track { height:9px; border-radius:99px; background:rgba(120,120,120,.2); overflow:hidden; border:1px solid var(--border-subtle); }
-    #timedQuizProgress { height:100%; width:100%; background:#F4B942; transition:width .15s linear; }
+    #timedQuizProgress { height:100%; width:100%; background:#F5C249; transition:width .15s linear; }
     .tool-result { min-height:2.2rem; overflow-wrap:anywhere; }
     @media (max-width:480px) { .mole-blocks { grid-template-columns:repeat(5,minmax(0,1fr)); } }
 
@@ -515,7 +541,7 @@
       appearance: none;
       height: 8px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #38BDF8 0%, #34D399 12%, #F4B942 45%, #FB7185 100%);
+      background: linear-gradient(90deg, #38BDF8 0%, #34D399 12%, #F5C249 45%, #FB7185 100%);
       border: 1.5px solid var(--border-ink);
       touch-action: pan-x;
     }
@@ -534,17 +560,22 @@
     input[type="range"].temp-slider::-webkit-slider-thumb:hover { transform: scale(1.18); }
 
     .drop-zone-active {
-      outline: 2.5px dashed #F4B942;
+      outline: 2.5px dashed #F5C249;
       background-color: rgba(244, 185, 66, 0.18) !important;
       transform: scale(1.01);
     }
 
+    button:focus-visible,
+    [role="button"]:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
     .el-tile:focus-visible,
     .tactile-btn:focus-visible,
     .nav-dock-btn:focus-visible,
     input[type="range"].temp-slider:focus-visible {
-      outline: 3px solid #F4B942;
-      outline-offset: 2px;
+      outline: 3px solid #F5C249;
+      outline-offset: 3px;
       z-index: 25;
     }
     [data-lab-dropzone],
@@ -562,7 +593,7 @@
     }
   
     /* ELEMENTA v2 learning modules: relation filters, blind recall, game album */
-    .relation-hit { outline: 3px solid #F4B942 !important; outline-offset: 1px; box-shadow: 0 0 0 5px rgba(244,185,66,.22), 2px 2px 0 var(--shadow-hard) !important; }
+    .relation-hit { outline: 3px solid #F5C249 !important; outline-offset: 3px; box-shadow: 0 0 0 5px rgba(244,185,66,.22), 2px 2px 0 var(--shadow-hard) !important; }
     .blind-answer { filter: blur(5px); opacity: .55; user-select: none; transition: filter .18s ease, opacity .18s ease; }
     .el-tile:hover .blind-answer, .el-tile:focus-visible .blind-answer, .el-tile.blind-revealed .blind-answer { filter: none; opacity: 1; }
     .table-reset-floating { position: fixed; right: 18px; bottom: 100px; z-index: 35; display: none; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px; border: 1.5px solid var(--border-ink); background: #F5C542; color: #16181D; font-weight: 900; font-size: 12px; box-shadow: 0 5px 18px rgba(0,0,0,.2); }
@@ -583,7 +614,2001 @@
     .quiz-pool-active { background:#F5C542 !important;color:#16181D !important; }
     @media (prefers-reduced-motion: reduce) { .character-card,.synthesis-step,.blind-answer { transition:none !important; } }
 
-  </style>
+  
+
+    /* =====================================================================
+       ELEMENTA spacing polish 2026-11
+       Keep card borders, button outlines and reading content comfortably apart.
+       Daily Learning intentionally appears only inside the periodic-table view.
+       ===================================================================== */
+    .sketch-box,
+    .study-tool-card,
+    .scene-card,
+    .family-personality-card,
+    .character-card,
+    .lab-flask-card {
+      margin: 3px 3px 6px;
+      min-width: 0;
+      max-width: calc(100% - 6px);
+    }
+
+    .tactile-btn {
+      margin: 2px;
+      min-width: 0;
+      line-height: 1.35;
+      transform-origin: center;
+    }
+    .tactile-btn:hover {
+      /* Avoid scale-based hover so adjacent button borders never touch. */
+      transform: translateY(-1px);
+    }
+    .tactile-btn:active {
+      transform: translateY(0) scale(.98) !important;
+    }
+
+    button, input, select, textarea {
+      max-width: 100%;
+      min-width: 0;
+    }
+    button { line-height: 1.35; }
+
+    /* Consistent breathing room for the one and only Daily Learning block. */
+    #dailyElementSection {
+      margin: 2px 3px 12px;
+      min-width: 0;
+    }
+    #dailyElementSection > .sketch-box {
+      padding: clamp(14px, 2.2vw, 20px);
+      gap: 12px;
+    }
+    #dailyElementCard {
+      margin: 3px;
+      padding: clamp(14px, 2vw, 18px);
+      gap: clamp(12px, 2vw, 18px);
+      min-width: 0;
+    }
+    #dailyElementCard > .flex {
+      min-width: 0;
+    }
+    #dailyElementCard .tactile-btn {
+      min-height: 36px;
+      padding-block: 7px;
+    }
+    #dailyElementTile {
+      min-height: 56px;
+      min-width: 56px;
+      margin: 2px 4px 2px 2px;
+    }
+    #dailyHistoryPanel {
+      margin-top: 4px;
+      padding-top: 12px;
+      gap: 9px;
+    }
+    #dailyDrawHistory {
+      row-gap: 8px;
+      column-gap: 8px;
+      padding: 2px 1px 4px;
+    }
+
+    /* Keep keyboard focus rings outside the control border, not on top of it. */
+    button:focus-visible,
+    [role="button"]:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    .el-tile:focus-visible,
+    .tactile-btn:focus-visible {
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .sketch-box,
+      .study-tool-card,
+      .scene-card,
+      .family-personality-card,
+      .character-card,
+      .lab-flask-card {
+        margin: 3px 2px 6px;
+        max-width: calc(100% - 4px);
+      }
+      #dailyElementSection { margin-inline: 2px; }
+      #dailyElementCard { padding: 13px; }
+      #dailyElementCard > .flex:last-child {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+    }
+
+  
+    /* =====================================================================
+       ELEMENTA — Architectural Linework / Museum Editorial Design System
+       Visual-only refresh: tokens, typography, borders, controls and surfaces.
+       No layout, markup, IDs, data bindings or interaction rules are changed.
+       ===================================================================== */
+    :root {
+      color-scheme: light;
+      --bg-paper: #F8F8F6;
+      --text-ink: #181818;
+      --text-muted: #5A5A5A;
+      --border-ink: #181818;
+      --border-subtle: #D9DAD7;
+      --shadow-hard: rgba(24, 24, 24, 0.10);
+      --shadow-soft: rgba(24, 24, 24, 0.045);
+      --card-bg: #FFFFFF;
+      --tile-bg: #FFFFFF;
+      --glass-bg: rgba(248, 248, 246, 0.96);
+      --glass-border: #D9DAD7;
+      --accent-amber: #C87D28;
+      --accent-blue: #2B5B84;
+      --font-ui: "Noto Sans TC", "Zen Kaku Gothic New", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-editorial: "Cormorant Garamond", "Noto Sans TC", serif;
+      --font-chem: "JetBrains Mono", "Noto Sans TC", monospace;
+      --line-card: 1.25px solid var(--border-ink);
+      --radius-card: 7px;
+      --radius-control: 9999px;
+    }
+
+    html.dark {
+      color-scheme: dark;
+      --bg-paper: #18191B;
+      --text-ink: #F2F2F0;
+      --text-muted: #B7B9BC;
+      --border-ink: #454850;
+      --border-subtle: #383B42;
+      --shadow-hard: rgba(0, 0, 0, 0.18);
+      --shadow-soft: rgba(0, 0, 0, 0.12);
+      --card-bg: #222428;
+      --tile-bg: #222428;
+      --glass-bg: rgba(24, 25, 27, 0.96);
+      --glass-border: #3D4048;
+      --accent-amber: #C88B43;
+      --accent-blue: #7FA7C8;
+    }
+
+    html, body {
+      font-family: var(--font-ui);
+      font-weight: 400;
+      letter-spacing: 0.012em;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      line-height: 1.7;
+    }
+
+    /* Chinese display typography: light, measured and generously tracked. */
+    h1, h2, h3, h4, h5, h6,
+    .sketch-box h2, .sketch-box h3,
+    .study-tool-card h2, .study-tool-card h3,
+    .scene-card h2, .scene-card h3,
+    .character-card h2, .character-card h3 {
+      font-family: var(--font-ui);
+      font-weight: 400 !important;
+      line-height: 1.45;
+      letter-spacing: 0.13em;
+    }
+
+    header h1,
+    #dailyElementSection h2,
+    .sketch-box > div > h2,
+    .sketch-box > div > h3 {
+      letter-spacing: 0.16em;
+    }
+
+    p, li, dd, dt, label, input, select, textarea {
+      font-family: var(--font-ui);
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    p, li { color: inherit; }
+    .opacity-65, .opacity-70, .opacity-75, .opacity-80,
+    [class*="text-gray-"], [class*="text-zinc-"] {
+      text-wrap: pretty;
+    }
+
+    /* Editorial English labels contrast with the clean Chinese sans. */
+    .font-mono.uppercase,
+    .font-serif,
+    [lang="en"] h1, [lang="en"] h2, [lang="en"] h3 {
+      font-family: var(--font-editorial) !important;
+      font-weight: 600;
+      letter-spacing: 0.075em;
+    }
+
+    /* Atomic numbers and chemical symbols remain geometric and immediately legible. */
+    .font-mono,
+    code, kbd, samp,
+    .el-tile > div:nth-of-type(1) > span:first-child,
+    .el-tile > div:nth-of-type(2) {
+      font-family: var(--font-chem) !important;
+      font-variant-numeric: tabular-nums lining-nums;
+      letter-spacing: -0.025em;
+    }
+
+    .el-tile > div:nth-of-type(2) {
+      font-weight: 600 !important;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+    .el-tile > div:nth-of-type(3) {
+      font-family: var(--font-ui);
+      font-weight: 400 !important;
+      letter-spacing: 0.025em;
+      line-height: 1.35;
+    }
+
+    /* Architectural card surfaces: precise outlines, restrained depth. */
+    .sketch-box,
+    .study-tool-card,
+    .scene-card,
+    .family-personality-card,
+    .character-card,
+    .lab-flask-card,
+    #dailyElementCard {
+      border: var(--line-card) !important;
+      border-radius: var(--radius-card) !important;
+      background-color: var(--card-bg);
+      color: var(--text-ink);
+      box-shadow: 0 2px 8px var(--shadow-soft) !important;
+    }
+
+    .glass-nav {
+      background: var(--glass-bg);
+      border-color: var(--glass-border);
+      box-shadow: 0 1px 5px var(--shadow-soft);
+    }
+
+    .el-tile {
+      border-width: 1px;
+      border-color: var(--border-subtle);
+      border-radius: 5px !important;
+      box-shadow: none;
+      background-color: var(--tile-bg);
+    }
+    .el-tile:hover {
+      box-shadow: 0 3px 10px var(--shadow-soft);
+    }
+    .el-tile.relation-hit {
+      outline-color: var(--accent-blue) !important;
+      box-shadow: 0 0 0 3px rgba(43, 91, 132, 0.12) !important;
+    }
+
+    /* Pill-shaped primary controls and quiet outlined secondary controls. */
+    .tactile-btn {
+      border: 1.25px solid var(--border-ink);
+      border-radius: var(--radius-control) !important;
+      background-color: var(--card-bg);
+      color: var(--text-ink);
+      box-shadow: none;
+      font-family: var(--font-ui);
+      font-weight: 400;
+      letter-spacing: 0.035em;
+      padding-inline: 1rem;
+      min-height: 2.25rem;
+    }
+    .tactile-btn:hover {
+      background-color: var(--text-ink);
+      border-color: var(--text-ink);
+      color: var(--bg-paper);
+      box-shadow: none;
+      transform: translateY(-1.5px);
+    }
+    .tactile-btn:active {
+      transform: translateY(0) !important;
+      box-shadow: none !important;
+    }
+
+    .tactile-btn.bg-amber-300,
+    .tactile-btn.bg-emerald-300,
+    .tactile-btn[class*="bg-zinc-900"],
+    .tactile-btn[class*="bg-neutral-900"] {
+      background-color: #181818 !important;
+      border-color: #181818 !important;
+      color: #FFFFFF !important;
+    }
+    .tactile-btn.bg-amber-300:hover,
+    .tactile-btn.bg-emerald-300:hover,
+    .tactile-btn[class*="bg-zinc-900"]:hover,
+    .tactile-btn[class*="bg-neutral-900"]:hover {
+      background-color: #2B5B84 !important;
+      border-color: #2B5B84 !important;
+      color: #FFFFFF !important;
+    }
+
+    html.dark .tactile-btn.bg-amber-300,
+    html.dark .tactile-btn.bg-emerald-300,
+    html.dark .tactile-btn[class*="bg-zinc-900"],
+    html.dark .tactile-btn[class*="bg-neutral-900"] {
+      background-color: #F2F2F0 !important;
+      border-color: #F2F2F0 !important;
+      color: #18191B !important;
+    }
+    html.dark .tactile-btn.bg-amber-300:hover,
+    html.dark .tactile-btn.bg-emerald-300:hover,
+    html.dark .tactile-btn[class*="bg-zinc-900"]:hover,
+    html.dark .tactile-btn[class*="bg-neutral-900"]:hover {
+      background-color: #7FA7C8 !important;
+      border-color: #7FA7C8 !important;
+      color: #18191B !important;
+    }
+
+    .tool-field,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select, textarea {
+      border-color: var(--border-subtle);
+      border-radius: 6px;
+      background-color: var(--card-bg);
+      color: var(--text-ink);
+    }
+
+    button:focus-visible,
+    [role="button"]:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    .el-tile:focus-visible,
+    .tactile-btn:focus-visible,
+    .nav-dock-btn:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 4px;
+    }
+
+    .table-reset-floating,
+    .quiz-pool-active {
+      background: var(--accent-blue) !important;
+      border-color: var(--accent-blue) !important;
+      color: #FFFFFF !important;
+    }
+    .drop-zone-active {
+      outline-color: var(--accent-amber);
+      background-color: rgba(200, 125, 40, 0.10) !important;
+    }
+    .shortcut-key {
+      border-color: var(--border-subtle);
+      background: var(--card-bg);
+      font-family: var(--font-chem);
+      font-weight: 500;
+    }
+    .synthesis-history-chip,
+    .scene-element-chip {
+      border-color: var(--border-subtle);
+      background: var(--card-bg);
+      color: var(--text-ink);
+      font-weight: 400;
+    }
+    .ion-arrow {
+      border: 1px solid var(--border-subtle);
+      background: rgba(43, 91, 132, 0.07);
+      font-family: var(--font-chem);
+      font-weight: 500;
+    }
+
+    ::selection {
+      color: #FFFFFF;
+      background: var(--accent-blue);
+    }
+
+    @media (max-width: 640px) {
+      h1, h2, h3, h4, h5, h6,
+      .sketch-box h2, .sketch-box h3,
+      .study-tool-card h2, .study-tool-card h3 {
+        letter-spacing: 0.085em;
+      }
+      header h1, #dailyElementSection h2 { letter-spacing: 0.10em; }
+      body { line-height: 1.68; }
+    }
+
+  
+
+    /* =====================================================================
+       ELEMENTA — Japanese natural-paper / muted textbook visual refinement
+       CSS-only finish: structure, positions, IDs and application logic remain intact.
+       ===================================================================== */
+    :root {
+      --bg-paper: #F6F3EC;
+      --card-bg: #FCFBF7;
+      --tile-bg: #FCFBF7;
+      --text-ink: #26231F;
+      --text-muted: #6B645B;
+      --border-ink: #5A5147;
+      --border-subtle: #CFC7B9;
+      --glass-bg: rgba(246, 243, 236, .94);
+      --glass-border: rgba(70, 61, 50, .22);
+      --shadow-hard: rgba(64, 53, 41, .16);
+      --shadow-soft: rgba(64, 53, 41, .10);
+      --accent-amber: #C26D4A;
+      --accent-blue: #5B7052;
+      --neu-light: #FFFDF8;
+      --neu-dark: #D9D2C6;
+      --section-wash: #EDE8DD;
+    }
+    html.dark {
+      --bg-paper: #1D1B18;
+      --card-bg: #26231F;
+      --tile-bg: #26231F;
+      --text-ink: #F2EDE4;
+      --text-muted: #C0B6A8;
+      --border-ink: #4A443C;
+      --border-subtle: #4A443C;
+      --glass-bg: rgba(29, 27, 24, .96);
+      --glass-border: #4A443C;
+      --shadow-hard: rgba(0, 0, 0, .30);
+      --shadow-soft: rgba(0, 0, 0, .22);
+      --accent-amber: #D18A62;
+      --accent-blue: #9BAF8E;
+      --neu-light: #302C26;
+      --neu-dark: #171512;
+      --section-wash: #302B24;
+    }
+
+    html, body { background-color: var(--bg-paper); color: var(--text-ink); }
+    body { background-image: none; }
+    .text-gray-500, .text-gray-600, .text-zinc-500, .text-zinc-600,
+    .text-stone-500, .text-stone-600 { color: var(--text-muted) !important; }
+
+    /* Paper cards: crisp ink edge, quiet lift, and no edge clipping. */
+    .sketch-box, .study-tool-card, .scene-card, .family-personality-card,
+    .character-card, .lab-flask-card, #dailyElementCard {
+      background-color: var(--card-bg) !important;
+      border: 1.5px solid var(--border-ink) !important;
+      box-shadow: 0 2px 7px var(--shadow-soft), 1px 1px 0 rgba(81,72,63,.07) !important;
+      overflow: visible !important;
+    }
+    .sketch-box:hover, .study-tool-card:hover, .scene-card:hover,
+    .family-personality-card:hover, .character-card:hover, .lab-flask-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Neumorphic buttons — soft raised paper in light mode, carved charcoal in dark mode. */
+    .tactile-btn,
+    button:not(.el-tile):not(.character-card):not(.scene-element-chip):not(.nav-dock-btn):not(.underline):not([class*="text-[10px]"]),
+    [role="button"]:not(.el-tile):not(.character-card):not(.scene-element-chip) {
+      box-sizing: border-box;
+      min-height: 40px;
+      padding: 10px 20px;
+      border: 1.5px solid rgba(91, 80, 66, .22) !important;
+      border-radius: 12px !important;
+      background: var(--bg-paper);
+      color: var(--text-ink);
+      box-shadow: 5px 5px 11px var(--neu-dark), -5px -5px 11px var(--neu-light);
+      overflow: visible !important;
+      transition: transform .20s cubic-bezier(.22,1,.36,1),
+                  box-shadow .20s ease, background-color .20s ease,
+                  border-color .20s ease, color .20s ease;
+      user-select: none;
+    }
+    .tactile-btn:hover,
+    button:not(.el-tile):not(.character-card):not(.scene-element-chip):not(.nav-dock-btn):not(.underline):not([class*="text-[10px]"]):hover,
+    [role="button"]:not(.el-tile):not(.character-card):not(.scene-element-chip):hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 7px 7px 14px var(--neu-dark), -7px -7px 14px var(--neu-light) !important;
+    }
+    .tactile-btn:active,
+    button:not(.el-tile):not(.character-card):not(.scene-element-chip):not(.nav-dock-btn):not(.underline):not([class*="text-[10px]"]):active,
+    [role="button"]:not(.el-tile):not(.character-card):not(.scene-element-chip):active {
+      transform: translateY(1px) !important;
+      box-shadow: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light) !important;
+    }
+    html.dark .tactile-btn,
+    html.dark button:not(.el-tile):not(.character-card):not(.scene-element-chip):not(.nav-dock-btn):not(.underline):not([class*="text-[10px]"]),
+    html.dark [role="button"]:not(.el-tile):not(.character-card):not(.scene-element-chip) {
+      border-color: rgba(225, 211, 190, .12) !important;
+      background: var(--card-bg);
+      color: var(--text-ink);
+      box-shadow: 5px 5px 11px var(--neu-dark), -5px -5px 11px var(--neu-light);
+    }
+    html.dark .tactile-btn:hover,
+    html.dark button:not(.el-tile):not(.character-card):not(.scene-element-chip):not(.nav-dock-btn):not(.underline):not([class*="text-[10px]"]):hover,
+    html.dark [role="button"]:not(.el-tile):not(.character-card):not(.scene-element-chip):hover {
+      box-shadow: 7px 7px 14px var(--neu-dark), -7px -7px 14px var(--neu-light) !important;
+    }
+
+    /* Primary actions keep a restrained moss-green / terracotta identity. */
+    .tactile-btn.bg-amber-300, .tactile-btn.bg-emerald-300,
+    .tactile-btn[class*="bg-zinc-900"], .tactile-btn[class*="bg-neutral-900"],
+    button[aria-pressed="true"].tactile-btn, button[aria-current="page"].tactile-btn {
+      background: #5B7052 !important;
+      border-color: #5B7052 !important;
+      color: #FCFBF7 !important;
+      box-shadow: 4px 4px 9px #C8C2B7, -4px -4px 9px #FFFDF8 !important;
+    }
+    .tactile-btn.bg-amber-300:hover, .tactile-btn.bg-emerald-300:hover,
+    .tactile-btn[class*="bg-zinc-900"]:hover, .tactile-btn[class*="bg-neutral-900"]:hover {
+      background: #4B6043 !important;
+    }
+    .tactile-btn.bg-orange-500, .tactile-btn[class*="bg-orange-600"] {
+      background: #C26D4A !important;
+      border-color: #C26D4A !important;
+      color: #FFF9F2 !important;
+    }
+    html.dark .tactile-btn.bg-amber-300, html.dark .tactile-btn.bg-emerald-300,
+    html.dark .tactile-btn[class*="bg-zinc-900"], html.dark .tactile-btn[class*="bg-neutral-900"] {
+      background: #718666 !important;
+      border-color: #9BAF8E !important;
+      color: #1D1B18 !important;
+      box-shadow: 4px 4px 9px #171512, -4px -4px 9px #302C26 !important;
+    }
+
+    /* The bottom navigation uses the same raised / pressed tactile language. */
+    .nav-dock-btn {
+      border: 1px solid rgba(91, 80, 66, .16) !important;
+      background: var(--bg-paper);
+      color: var(--text-muted);
+      box-shadow: 3px 3px 7px var(--neu-dark), -3px -3px 7px var(--neu-light);
+      transition: transform .2s ease, box-shadow .2s ease, color .2s ease, background .2s ease;
+    }
+    .nav-dock-btn[aria-current="page"] {
+      color: #5B7052 !important;
+      background: var(--card-bg);
+      box-shadow: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light);
+    }
+    html.dark .nav-dock-btn[aria-current="page"] { color: #AFC39F !important; }
+
+    /* Horizontal strips get a real inner safety gutter so outlines and shadows remain visible. */
+    [class*="overflow-x-auto"] {
+      padding: 6px 8px !important;
+      scroll-padding-inline: 8px;
+      scrollbar-gutter: stable;
+      overscroll-behavior-inline: contain;
+    }
+    [class*="overflow-x-auto"] > * { flex-shrink: 0; }
+    #categoryFilters { gap: 10px !important; }
+    #categoryFilters > * { margin: 2px 1px; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    /* Muted textbook family palette — category hues remain distinct and legible. */
+    .el-tile[class*="bg-rose-100"] {
+      background: #E8C9C2 !important; border: 1px solid #776056 !important; color: #30251F !important;
+    }
+    .el-tile[class*="bg-orange-100"] {
+      background: #EBD5B8 !important; border: 1px solid #80664C !important; color: #30251F !important;
+    }
+    .el-tile[class*="bg-amber-50"] {
+      background: #E9DDB7 !important; border: 1px solid #81704B !important; color: #30291F !important;
+    }
+    .el-tile[class*="bg-teal-100"] {
+      background: #D6D9C8 !important; border: 1px solid #77745B !important; color: #302D25 !important;
+    }
+    .el-tile[class*="bg-emerald-100"] {
+      background: #C9DCD4 !important; border: 1px solid #55756C !important; color: #20312D !important;
+    }
+    .el-tile[class*="bg-sky-100"] {
+      background: #C9D8C4 !important; border: 1px solid #587052 !important; color: #263126 !important;
+    }
+    .el-tile[class*="bg-indigo-100"] {
+      background: #C8DCE0 !important; border: 1px solid #56747B !important; color: #233238 !important;
+    }
+    .el-tile[class*="bg-purple-100"] {
+      background: #D9D0E2 !important; border: 1px solid #75647F !important; color: #30283A !important;
+    }
+    .el-tile[class*="bg-pink-100"] {
+      background: #E2CEDB !important; border: 1px solid #80677A !important; color: #352A33 !important;
+    }
+    .el-tile[class*="bg-fuchsia-100"] {
+      background: #D8CEC5 !important; border: 1px solid #79685B !important; color: #302923 !important;
+    }
+
+    html.dark .el-tile[class*="bg-rose-100"] { background: #573B39 !important; border-color: #C58D82 !important; color: #F5E6DF !important; }
+    html.dark .el-tile[class*="bg-orange-100"] { background: #594432 !important; border-color: #C69C70 !important; color: #F5EBDD !important; }
+    html.dark .el-tile[class*="bg-amber-50"] { background: #554A2D !important; border-color: #C4AC6B !important; color: #F6EED8 !important; }
+    html.dark .el-tile[class*="bg-teal-100"] { background: #454332 !important; border-color: #B9AD7A !important; color: #F2EBD9 !important; }
+    html.dark .el-tile[class*="bg-emerald-100"] { background: #294943 !important; border-color: #80B5A5 !important; color: #E3F0E9 !important; }
+    html.dark .el-tile[class*="bg-sky-100"] { background: #344A35 !important; border-color: #91B18A !important; color: #E8F0E2 !important; }
+    html.dark .el-tile[class*="bg-indigo-100"] { background: #304B55 !important; border-color: #8BB7C5 !important; color: #E5F0F2 !important; }
+    html.dark .el-tile[class*="bg-purple-100"] { background: #493D55 !important; border-color: #B5A0C8 !important; color: #F0E8F5 !important; }
+    html.dark .el-tile[class*="bg-pink-100"] { background: #503D4B !important; border-color: #C49CB6 !important; color: #F4E8EF !important; }
+    html.dark .el-tile[class*="bg-fuchsia-100"] { background: #494039 !important; border-color: #B5A18E !important; color: #F1E9DF !important; }
+
+    .el-tile {
+      border-width: 1px !important;
+      border-style: solid !important;
+      border-radius: 5px !important;
+      box-shadow: 0 1px 1px rgba(49,39,29,.08) !important;
+      transition: transform .20s cubic-bezier(.22,1,.36,1), box-shadow .20s ease, filter .20s ease;
+    }
+    .el-tile:hover { transform: translateY(-2px); box-shadow: 0 4px 9px var(--shadow-soft) !important; }
+
+    /* Legend pills share the exact muted family hues used by their element tiles. */
+    [class*="bg-rose-200"] { background: #E8C9C2 !important; border: 1px solid #776056 !important; color: #30251F !important; }
+    [class*="bg-orange-200"] { background: #EBD5B8 !important; border: 1px solid #80664C !important; color: #30251F !important; }
+    [class*="bg-amber-200"] { background: #E9DDB7 !important; border: 1px solid #81704B !important; color: #30291F !important; }
+    [class*="bg-teal-200"] { background: #D6D9C8 !important; border: 1px solid #77745B !important; color: #302D25 !important; }
+    [class*="bg-emerald-200"] { background: #C9DCD4 !important; border: 1px solid #55756C !important; color: #20312D !important; }
+    [class*="bg-sky-200"] { background: #C9D8C4 !important; border: 1px solid #587052 !important; color: #263126 !important; }
+    [class*="bg-indigo-200"] { background: #C8DCE0 !important; border: 1px solid #56747B !important; color: #233238 !important; }
+    [class*="bg-purple-200"] { background: #D9D0E2 !important; border: 1px solid #75647F !important; color: #30283A !important; }
+    [class*="bg-pink-200"] { background: #E2CEDB !important; border: 1px solid #80677A !important; color: #352A33 !important; }
+    [class*="bg-fuchsia-200"] { background: #D8CEC5 !important; border: 1px solid #79685B !important; color: #302923 !important; }
+    html.dark [class*="bg-rose-900"] { background: #573B39 !important; border: 1px solid #C58D82 !important; color: #F5E6DF !important; }
+    html.dark [class*="bg-orange-900"] { background: #594432 !important; border: 1px solid #C69C70 !important; color: #F5EBDD !important; }
+    html.dark [class*="bg-amber-900"] { background: #554A2D !important; border: 1px solid #C4AC6B !important; color: #F6EED8 !important; }
+    html.dark [class*="bg-teal-900"] { background: #454332 !important; border: 1px solid #B9AD7A !important; color: #F2EBD9 !important; }
+    html.dark [class*="bg-emerald-900"] { background: #294943 !important; border: 1px solid #80B5A5 !important; color: #E3F0E9 !important; }
+    html.dark [class*="bg-sky-900"] { background: #344A35 !important; border: 1px solid #91B18A !important; color: #E8F0E2 !important; }
+    html.dark [class*="bg-indigo-900"] { background: #304B55 !important; border: 1px solid #8BB7C5 !important; color: #E5F0F2 !important; }
+    html.dark [class*="bg-purple-900"] { background: #493D55 !important; border: 1px solid #B5A0C8 !important; color: #F0E8F5 !important; }
+    html.dark [class*="bg-pink-900"] { background: #503D4B !important; border: 1px solid #C49CB6 !important; color: #F4E8EF !important; }
+    html.dark [class*="bg-fuchsia-900"] { background: #494039 !important; border: 1px solid #B5A18E !important; color: #F1E9DF !important; }
+
+    /* Fine hand-drawn separator and irregular stamp-like borders. */
+    #dailyElementSection { position: relative; }
+    #dailyElementSection::after {
+      content: ""; display: block; height: 9px; margin: 8px 12px 2px;
+      background-repeat: repeat-x; background-position: center; background-size: 180px 9px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='9' viewBox='0 0 180 9'%3E%3Cpath d='M0 5 C12 1 22 8 36 4 S60 2 72 5 S96 8 108 4 S132 1 144 5 S168 8 180 4' fill='none' stroke='%23958A79' stroke-width='1' stroke-dasharray='2 3' stroke-linecap='round'/%3E%3C/svg%3E");
+      opacity: .85;
+    }
+    #dailyElementSection .sketch-box > div:first-child > div:first-child {
+      outline: 1px solid rgba(121,102,78,.45);
+      outline-offset: 2px;
+      border-radius: 5px 7px 4px 6px;
+    }
+    #dailyElementSection [class*="badge"], [class*="exam"] [class*="badge"],
+    .bookmark-stamp, .favorite-stamp, [class*="bookmark"] [class*="stamp"] {
+      border: 1px solid currentColor;
+      border-radius: 4px 7px 5px 6px !important;
+      outline: 1px solid rgba(121,102,78,.18);
+      outline-offset: 1px;
+    }
+
+    /* Soft scroll reveal; observer and all application behavior are unchanged. */
+    .reveal-on-scroll {
+      opacity: .3;
+      transform: translateY(5px);
+      will-change: opacity, transform;
+      transition: opacity .20s cubic-bezier(.22,1,.36,1),
+                  transform .20s cubic-bezier(.22,1,.36,1);
+      animation: none !important;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      animation: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll, .reveal-on-scroll.is-visible {
+        opacity: 1 !important; transform: none !important; transition: none !important;
+      }
+      .el-tile, .tactile-btn, button { transition: none !important; }
+    }
+    @media (max-width: 640px) {
+      .tactile-btn { padding: 9px 16px !important; }
+      [class*="overflow-x-auto"] { padding: 6px 8px !important; }
+      #categoryFilters { gap: 10px !important; }
+      .el-tile:hover { transform: none; }
+    }
+
+
+    /* =====================================================================
+       ELEMENTA — WASHI / NATURAL EARTH TONE FINISH (2026-11-29)
+       ---------------------------------------------------------------------
+       [USER-ADJUSTABLE AREA]
+       1) --bg-paper / --card-bg / --panel-bg: page and surface colors.
+       2) --text-ink / --text-muted: primary and secondary text colors.
+       3) --border-ink / --line-card / --radius-card: outlines and corners.
+       4) --accent-forest / --accent-terracotta: interface highlight colors.
+       5) --family-* below: textbook family colors, independently adjustable
+          for light and dark themes. Keep each family distinct for learning.
+       6) --space-* / --reveal-* below: spacing and motion tuning values.
+       This block is CSS-only; it does not move, add, or remove HTML elements.
+       ===================================================================== */
+    :root {
+      color-scheme: light;
+      /* Paper, card and text palette — edit these values to retheme the UI. */
+      --bg-paper: #F6F3EC;          /* Washi warm ivory page */
+      --card-bg: #FCFBF7;           /* Linen ivory cards */
+      --panel-bg: #EDE8DD;          /* Oatmeal inset panels */
+      --text-ink: #26231F;          /* Vintage ink-brown */
+      --text-muted: #6B645B;        /* Dry-leaf warm grey-brown */
+      --border-ink: #51483E;        /* Pen-and-ink outline */
+      --border-subtle: #D9D0C3;
+      --glass-bg: rgba(246, 243, 236, .96);
+      --glass-border: rgba(81, 72, 62, .28);
+      --tile-bg: #FCFBF7;
+      --shadow-hard: rgba(49, 39, 29, .12);
+      --shadow-soft: rgba(49, 39, 29, .075);
+      --accent-forest: #5B7052;     /* Moss / forest green */
+      --accent-terracotta: #C26D4A; /* Warm terracotta */
+      --accent-amber: #B98A43;
+      --accent-blue: #587D8A;
+      --font-ui: "Noto Sans TC", "Zen Kaku Gothic New", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-editorial: "Cormorant Garamond", "Noto Sans TC", serif;
+      --font-chem: "JetBrains Mono", "Noto Sans TC", monospace;
+      --line-card: 1.5px solid var(--border-ink);
+      --radius-card: 7px;
+      --radius-control: 9999px;
+      /* Spacing controls — increase these for more generous breathing room. */
+      --space-card-outside: 5px;
+      --space-control-gap: 11px;
+      --space-scroll-y: 8px;
+      --space-scroll-x: 10px;
+      --control-pad-y: 10px;
+      --control-pad-x: 20px;
+      /* Scroll reveal controls — 0.3 start, 5px rise, 0.20s transition. */
+      --reveal-start-opacity: .3;
+      --reveal-distance: 5px;
+      --reveal-duration: .20s;
+      --reveal-ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    /* Dark mode stays warm: coffee-charcoal, walnut cards and sand outlines. */
+    html.dark {
+      color-scheme: dark;
+      --bg-paper: #1D1B18;
+      --card-bg: #26231F;
+      --panel-bg: #302B25;
+      --text-ink: #F2EDE4;
+      --text-muted: #C1B7A9;
+      --border-ink: #4A443C;
+      --border-subtle: #403A33;
+      --glass-bg: rgba(29, 27, 24, .96);
+      --glass-border: #4A443C;
+      --tile-bg: #26231F;
+      --shadow-hard: rgba(0, 0, 0, .24);
+      --shadow-soft: rgba(0, 0, 0, .20);
+      --accent-forest: #91A583;
+      --accent-terracotta: #D18A6D;
+      --accent-amber: #C7A46A;
+      --accent-blue: #91B5C0;
+    }
+
+    /* Global warm paper surfaces; the font-family hierarchy remains unchanged. */
+    html, body {
+      font-family: var(--font-ui);
+      color: var(--text-ink);
+      background-color: var(--bg-paper);
+    }
+    body { background-image: none; }
+    .glass-nav {
+      background: var(--glass-bg) !important;
+      border-color: var(--glass-border) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .sketch-box, .study-tool-card, .scene-card,
+    .family-personality-card, .character-card, .lab-flask-card,
+    #dailyElementCard {
+      background-color: var(--card-bg) !important;
+      color: var(--text-ink);
+      border: var(--line-card) !important;
+      border-radius: var(--radius-card) !important;
+      box-shadow: 0 2px 9px var(--shadow-soft) !important;
+    }
+    .sketch-box, .study-tool-card, .scene-card,
+    .family-personality-card, .character-card, .lab-flask-card {
+      margin: var(--space-card-outside);
+    }
+    input:not([type="range"]), select, textarea, .tool-field {
+      background-color: var(--card-bg);
+      color: var(--text-ink);
+      border-color: var(--border-ink);
+    }
+    input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: .82; }
+
+    /* Controls: pill-like actions, larger touch area and comfortable label inset. */
+    .tactile-btn {
+      box-sizing: border-box;
+      padding: var(--control-pad-y) var(--control-pad-x) !important;
+      min-height: 38px;
+      border-radius: var(--radius-control) !important;
+      border-width: 1.5px;
+      border-color: var(--border-ink);
+      margin: 3px;
+      line-height: 1.4;
+      overflow: visible;
+      transition: transform .20s var(--reveal-ease),
+                  box-shadow .20s ease, background-color .20s ease,
+                  border-color .20s ease, color .20s ease;
+    }
+    .tactile-btn:hover, .sketch-box:hover, .study-tool-card:hover,
+    .scene-card:hover, .character-card:hover {
+      transform: translateY(-2px);
+    }
+    .tactile-btn:active { transform: translateY(0) scale(.985) !important; }
+    .tactile-btn[class*="bg-zinc-900"],
+    .tactile-btn[class*="bg-neutral-900"],
+    .tactile-btn.bg-amber-300,
+    .tactile-btn.bg-emerald-300 {
+      background: var(--accent-forest) !important;
+      border-color: var(--accent-forest) !important;
+      color: #FFFDF7 !important;
+    }
+    .tactile-btn.bg-orange-500,
+    .tactile-btn[class*="bg-orange-600"] {
+      background: var(--accent-terracotta) !important;
+      border-color: var(--accent-terracotta) !important;
+      color: #FFF9F2 !important;
+    }
+    html.dark .tactile-btn[class*="bg-zinc-900"],
+    html.dark .tactile-btn[class*="bg-neutral-900"],
+    html.dark .tactile-btn.bg-amber-300,
+    html.dark .tactile-btn.bg-emerald-300 {
+      background: var(--accent-forest) !important;
+      border-color: #A9B99B !important;
+      color: #1D1B18 !important;
+    }
+    .nav-dock-btn[aria-current="page"] { color: var(--accent-forest) !important; }
+
+    /* Button groups and filter chips: consistent 10–12px visual separation. */
+    #categoryFilters { gap: var(--space-control-gap) !important; }
+    .flex.flex-wrap.items-center.gap-1,
+    .flex.flex-wrap.items-center.gap-1\.5,
+    .flex.flex-wrap.items-center.gap-2,
+    .flex.items-center.gap-1,
+    .flex.items-center.gap-1\.5,
+    .flex.items-center.gap-2 {
+      column-gap: max(var(--space-control-gap), 10px);
+      row-gap: 8px;
+    }
+    #categoryFilters > *, #recentChips > *, #dailyDrawHistory > * { margin: 2px; }
+
+    /* Scroll strips keep a padded inner gutter so all four border edges survive. */
+    [class*="overflow-x-auto"],
+    #recentHistoryBar .overflow-x-auto,
+    #categoryFilters {
+      box-sizing: border-box;
+      padding: var(--space-scroll-y) var(--space-scroll-x) !important;
+      scroll-padding-inline: var(--space-scroll-x);
+      overscroll-behavior-inline: contain;
+      scrollbar-gutter: stable;
+      clip-path: none;
+    }
+    [class*="overflow-x-auto"] > * { flex-shrink: 0; }
+    #recentHistoryBar { overflow: visible; }
+    #recentHistoryBar .overflow-x-auto { min-width: 0; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    /* =====================================================================
+       TEXTBOOK ELEMENT FAMILY PALETTE — LIGHT MODE
+       Mapping follows the existing family keys in elementFamilyStyles:
+       alkali / alkaline / transition / post / metalloid / nonmetal /
+       halogen / noble / lanthanide / actinide. Edit these ten pairs only
+       when adjusting textbook family colors; legend swatches are synced.
+       ===================================================================== */
+    .el-tile[class*="bg-rose-100"]     { background:#E8C8C0 !important; border:1px solid #72574F !important; color:#30231F !important; }
+    .el-tile[class*="bg-orange-100"]   { background:#EBD4B7 !important; border:1px solid #806044 !important; color:#30251D !important; }
+    .el-tile[class*="bg-amber-50"]     { background:#E9DDB8 !important; border:1px solid #82714B !important; color:#30291F !important; }
+    .el-tile[class*="bg-teal-100"]     { background:#D8D9C7 !important; border:1px solid #77745D !important; color:#2D2B22 !important; }
+    .el-tile[class*="bg-emerald-100"]  { background:#C9D9D0 !important; border:1px solid #58746A !important; color:#20312B !important; }
+    .el-tile[class*="bg-sky-100"]      { background:#C8D8C4 !important; border:1px solid #587052 !important; color:#253126 !important; }
+    .el-tile[class*="bg-indigo-100"]   { background:#C7DCE0 !important; border:1px solid #56757D !important; color:#233238 !important; }
+    .el-tile[class*="bg-purple-100"]   { background:#D9D0E2 !important; border:1px solid #75647F !important; color:#30283A !important; }
+    .el-tile[class*="bg-pink-100"]     { background:#DDD0DF !important; border:1px solid #78657F !important; color:#30283A !important; }
+    .el-tile[class*="bg-fuchsia-100"]  { background:#D8CEC5 !important; border:1px solid #79685B !important; color:#302923 !important; }
+
+    /* Matching legend chips use the same color logic as the element cells. */
+    [class*="bg-rose-200"]    { background:#E8C8C0 !important; border:1px solid #72574F !important; color:#30231F !important; }
+    [class*="bg-orange-200"]  { background:#EBD4B7 !important; border:1px solid #806044 !important; color:#30251D !important; }
+    [class*="bg-amber-200"]   { background:#E9DDB8 !important; border:1px solid #82714B !important; color:#30291F !important; }
+    [class*="bg-teal-200"]    { background:#D8D9C7 !important; border:1px solid #77745D !important; color:#2D2B22 !important; }
+    [class*="bg-emerald-200"] { background:#C9D9D0 !important; border:1px solid #58746A !important; color:#20312B !important; }
+    [class*="bg-sky-200"]     { background:#C8D8C4 !important; border:1px solid #587052 !important; color:#253126 !important; }
+    [class*="bg-indigo-200"]  { background:#C7DCE0 !important; border:1px solid #56757D !important; color:#233238 !important; }
+    [class*="bg-purple-200"]  { background:#D9D0E2 !important; border:1px solid #75647F !important; color:#30283A !important; }
+    [class*="bg-pink-200"]    { background:#DDD0DF !important; border:1px solid #78657F !important; color:#30283A !important; }
+    [class*="bg-fuchsia-200"] { background:#D8CEC5 !important; border:1px solid #79685B !important; color:#302923 !important; }
+
+    /* DARK MODE: same family hue order, translated into mineral-like dark tones. */
+    html.dark .el-tile[class*="bg-rose-100"]     { background:#563B38 !important; border-color:#C58F83 !important; color:#F5E8E1 !important; }
+    html.dark .el-tile[class*="bg-orange-100"]   { background:#594432 !important; border-color:#C9A078 !important; color:#F6EBDD !important; }
+    html.dark .el-tile[class*="bg-amber-50"]     { background:#554A2D !important; border-color:#C9B477 !important; color:#F7EED8 !important; }
+    html.dark .el-tile[class*="bg-teal-100"]     { background:#464332 !important; border-color:#B9AD7A !important; color:#F2EBD9 !important; }
+    html.dark .el-tile[class*="bg-emerald-100"]  { background:#294943 !important; border-color:#85B6A5 !important; color:#E5F1EB !important; }
+    html.dark .el-tile[class*="bg-sky-100"]      { background:#344A35 !important; border-color:#91B18A !important; color:#EAF1E4 !important; }
+    html.dark .el-tile[class*="bg-indigo-100"]   { background:#304B55 !important; border-color:#8CB8C5 !important; color:#E5F0F2 !important; }
+    html.dark .el-tile[class*="bg-purple-100"]   { background:#493D55 !important; border-color:#B5A0C8 !important; color:#F0E8F5 !important; }
+    html.dark .el-tile[class*="bg-pink-100"]     { background:#493E50 !important; border-color:#B9A2C5 !important; color:#F0EAF3 !important; }
+    html.dark .el-tile[class*="bg-fuchsia-100"]  { background:#494039 !important; border-color:#B5A18E !important; color:#F1E9DF !important; }
+
+    html.dark [class*="bg-rose-900"]    { background:#563B38 !important; border:1px solid #C58F83 !important; color:#F5E8E1 !important; }
+    html.dark [class*="bg-orange-900"]  { background:#594432 !important; border:1px solid #C9A078 !important; color:#F6EBDD !important; }
+    html.dark [class*="bg-amber-900"]   { background:#554A2D !important; border:1px solid #C9B477 !important; color:#F7EED8 !important; }
+    html.dark [class*="bg-teal-900"]    { background:#464332 !important; border:1px solid #B9AD7A !important; color:#F2EBD9 !important; }
+    html.dark [class*="bg-emerald-900"] { background:#294943 !important; border:1px solid #85B6A5 !important; color:#E5F1EB !important; }
+    html.dark [class*="bg-sky-900"]     { background:#344A35 !important; border:1px solid #91B18A !important; color:#EAF1E4 !important; }
+    html.dark [class*="bg-indigo-900"]  { background:#304B55 !important; border:1px solid #8CB8C5 !important; color:#E5F0F2 !important; }
+    html.dark [class*="bg-purple-900"]  { background:#493D55 !important; border:1px solid #B5A0C8 !important; color:#F0E8F5 !important; }
+    html.dark [class*="bg-pink-900"]    { background:#493E50 !important; border:1px solid #B9A2C5 !important; color:#F0EAF3 !important; }
+    html.dark [class*="bg-fuchsia-900"] { background:#494039 !important; border:1px solid #B5A18E !important; color:#F1E9DF !important; }
+
+    /* Element cell border stays a clear 1px ink line in both themes. */
+    .el-tile {
+      border-width: 1px !important;
+      border-style: solid !important;
+      border-radius: 5px !important;
+      box-shadow: 0 1px 2px rgba(49,39,29,.10) !important;
+      transition: transform .20s var(--reveal-ease), box-shadow .20s ease;
+    }
+    .el-tile:hover { transform: translateY(-2px); box-shadow: 0 4px 10px var(--shadow-soft) !important; }
+
+    /* Hand-drawn divider and gently irregular stamp frames (no extra markup). */
+    #dailyElementSection { position: relative; }
+    #dailyElementSection::after {
+      content: ""; display: block; height: 9px; margin: 8px 12px 2px;
+      background-repeat: repeat-x; background-position: center; background-size: 180px 9px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='9' viewBox='0 0 180 9'%3E%3Cpath d='M0 5 C12 1 22 8 36 4 S60 2 72 5 S96 8 108 4 S132 1 144 5 S168 8 180 4' fill='none' stroke='%23958A79' stroke-width='1' stroke-dasharray='2 3' stroke-linecap='round'/%3E%3C/svg%3E");
+      opacity: .85;
+    }
+    #dailyElementSection .sketch-box > div:first-child > div:first-child {
+      outline: 1px solid rgba(121,102,78,.45);
+      outline-offset: 2px;
+      border-radius: 5px 7px 4px 6px;
+    }
+    #dailyElementSection [class*="badge"], [class*="exam"] [class*="badge"],
+    .bookmark-stamp, .favorite-stamp, [class*="bookmark"] [class*="stamp"] {
+      border: 1px solid currentColor;
+      border-radius: 4px 7px 5px 6px !important;
+      outline: 1px solid rgba(121,102,78,.18);
+      outline-offset: 1px;
+    }
+
+    /* Reveal: one gentle entrance, then stay fully readable for the page visit. */
+    .reveal-on-scroll {
+      opacity: var(--reveal-start-opacity);
+      transform: translateY(var(--reveal-distance));
+      will-change: opacity, transform;
+      transition: opacity var(--reveal-duration) var(--reveal-ease),
+                  transform var(--reveal-duration) var(--reveal-ease);
+      animation: none !important;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      animation: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll, .reveal-on-scroll.is-visible,
+      .el-tile, .tactile-btn, button {
+        opacity: 1 !important; transform: none !important; transition: none !important;
+      }
+    }
+    @media (max-width: 640px) {
+      .tactile-btn { padding: 9px 15px !important; min-height: 36px; }
+      [class*="overflow-x-auto"] { padding: 7px 8px !important; }
+      #categoryFilters { gap: 10px !important; }
+      .el-tile:hover { transform: none; }
+    }
+
+
+    /* =====================================================================
+       ELEMENTA — FLAT CONTROLS & BUTTON READABILITY (2026-11-29)
+       可自行調整區：
+       1) --flat-green-action-bg / --flat-green-action-text：淺色模式墨綠功能鈕改色。
+       2) --flat-action-padding：一般文字按鈕內距；文字較長時可加大。
+       3) --flat-action-gap：相鄰按鈕間距，避免外框互相貼近。
+       4) --flat-card-border：卡片外框顏色。
+       本區只覆寫 CSS，不更動 HTML 結構、ID、資料或功能邏輯。
+       ===================================================================== */
+    :root {
+      --flat-green-action-bg: #26231F;
+      --flat-green-action-text: #FCFBF7;
+      --flat-green-action-border: #26231F;
+      --flat-action-padding: 10px 16px;
+      --flat-action-gap: 10px;
+      --flat-card-border: #BDB4A6;
+    }
+
+    /* 平面介面：移除新擬態陰影、浮凸效果與懸停位移，保留清楚邊框。 */
+    .sketch-box, .study-tool-card, .scene-card, .family-personality-card,
+    .character-card, .lab-flask-card, #dailyElementCard,
+    .glass-nav, #nav-indicator, .nav-dock-btn,
+    .tactile-btn, button:not(.underline), [role="button"], .el-tile,
+    header .shadow-\[2px\_2px\_0px_var\(--shadow-hard\)\] {
+      box-shadow: none !important;
+      filter: none !important;
+    }
+    .sketch-box:hover, .study-tool-card:hover, .scene-card:hover,
+    .family-personality-card:hover, .character-card:hover, .lab-flask-card:hover,
+    .tactile-btn:hover, button:hover, [role="button"]:hover,
+    .nav-dock-btn:hover, .el-tile:hover {
+      transform: none !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+    .tactile-btn:active, button:active, [role="button"]:active,
+    .nav-dock-btn:active, .el-tile:active {
+      transform: none !important;
+      box-shadow: none !important;
+    }
+    .glass-nav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    #nav-indicator { background: var(--accent-forest) !important; }
+
+    /* 移除每日一學下方波浪／虛線裝飾；不改變每日一學原本位置。 */
+    #dailyElementSection::after { content: none !important; display: none !important; }
+
+    /* 不使用漸顯：所有區塊載入即清晰，捲動時不淡入、不位移、不重播。 */
+    .reveal-on-scroll, .reveal-on-scroll.is-visible,
+    .reveal-on-scroll * {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+      will-change: auto !important;
+    }
+
+    /* 不顯示右下角浮動「復位 100%」按鈕；原本復位函式仍保留。 */
+    #tableResetFloating, .table-reset-floating { display: none !important; }
+
+    /* 只把非元素格的綠色功能按鈕改成墨黑；其他按鈕底色與主題保持原樣。 */
+    html:not(.dark) button:not(.el-tile)[class*="bg-emerald"],
+    html:not(.dark) button:not(.el-tile)[class*="bg-green"],
+    html:not(.dark) [role="button"]:not(.el-tile)[class*="bg-emerald"],
+    html:not(.dark) [role="button"]:not(.el-tile)[class*="bg-green"] {
+      background: var(--flat-green-action-bg) !important;
+      background-image: none !important;
+      color: var(--flat-green-action-text) !important;
+      border-color: var(--flat-green-action-border) !important;
+      box-shadow: none !important;
+    }
+
+    /* 按鈕文字完整留在框內：允許自然換行，必要時由按鈕高度／寬度承接文字。 */
+    button:not(.el-tile):not(.underline),
+    .tactile-btn:not(.el-tile),
+    [role="button"]:not(.el-tile) {
+      box-sizing: border-box;
+      min-width: 0;
+      max-width: 100%;
+      flex-shrink: 1;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      line-height: 1.45;
+      padding: var(--flat-action-padding);
+      min-height: 38px;
+      text-overflow: clip;
+    }
+    /* 圖示不被擠壓；純圖示正方按鈕維持原尺寸與置中。 */
+    button .noun-icon-slot, button svg, button [data-icon] { flex: 0 0 auto; }
+    button.tactile-btn.w-8, button.tactile-btn.w-9,
+    button.tactile-btn.w-10, button.tactile-btn.h-8,
+    button.tactile-btn.h-9, button.tactile-btn.h-10 {
+      padding: 0 !important;
+      min-width: 2.25rem;
+      min-height: 2.25rem;
+      flex: 0 0 auto;
+      white-space: nowrap !important;
+    }
+
+    /* 按鈕群組間距：保留既有排列方向，不強制改成換行版面。 */
+    :is(.flex, .inline-flex):has(> .tactile-btn),
+    :is(.flex, .inline-flex):has(> button:not(.el-tile)) {
+      column-gap: var(--flat-action-gap) !important;
+      row-gap: 8px !important;
+    }
+    #categoryFilters { gap: 10px !important; }
+    #categoryFilters .tactile-btn {
+      padding: 7px 12px !important;
+      min-height: 34px;
+      white-space: nowrap !important;
+    }
+
+    /* 卡片與元素格皆採平面框線；十大家族的既有分類底色不受影響。 */
+    .sketch-box, .study-tool-card, .scene-card, .family-personality-card,
+    .character-card, .lab-flask-card, #dailyElementCard {
+      border: 1.25px solid var(--flat-card-border) !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+    }
+    .el-tile { box-shadow: none !important; }
+
+    @media (max-width: 640px) {
+      :root { --flat-action-padding: 9px 14px; --flat-action-gap: 10px; }
+      button:not(.el-tile):not(.underline), .tactile-btn:not(.el-tile),
+      [role="button"]:not(.el-tile) { min-height: 38px; }
+      #categoryFilters .tactile-btn { padding: 7px 11px !important; }
+    }
+  
+
+    /* =====================================================================
+       ELEMENTA — FLAT / NO-REVEAL / BUTTON FIT REFINEMENT (2026-11-29)
+       可自行修改的參數：
+       --fit-action-bg / --fit-action-text / --fit-action-border：淺色模式綠色功能鈕改為墨黑。
+       --fit-button-pad-y / --fit-button-pad-x：按鈕文字與框線之間的內距。
+       --fit-button-gap：同一按鈕群組中各按鈕的間隔。
+       --fit-icon-breakpoint：窄螢幕改為只顯示圖示的寬度門檻（請在下方 media query 修改）。
+       本區只追加 CSS 視覺覆寫，不改 HTML 結構、元素順序、ID 或功能程式。
+       ===================================================================== */
+    :root {
+      --fit-action-bg: #26231F;
+      --fit-action-text: #FCFBF7;
+      --fit-action-border: #26231F;
+      --fit-button-pad-y: 10px;
+      --fit-button-pad-x: 17px;
+      --fit-button-gap: 11px;
+    }
+
+    /* 扁平化：不使用新擬態、浮凸陰影或卡片／按鈕懸浮位移。 */
+    .sketch-box, .study-tool-card, .scene-card,
+    .family-personality-card, .character-card, .lab-flask-card,
+    #dailyElementCard, .tactile-btn, button:not(.el-tile),
+    [role="button"], .nav-dock-btn, .el-tile {
+      box-shadow: none !important;
+      filter: none !important;
+    }
+    .sketch-box:hover, .study-tool-card:hover, .scene-card:hover,
+    .family-personality-card:hover, .character-card:hover, .lab-flask-card:hover,
+    .tactile-btn:hover, button:hover, [role="button"]:hover,
+    .nav-dock-btn:hover, .el-tile:hover,
+    .tactile-btn:active, button:active, [role="button"]:active,
+    .nav-dock-btn:active, .el-tile:active {
+      transform: none !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+
+    /* 完全取消 Scroll Reveal：載入即清晰，捲動不淡入、不位移、不重播。 */
+    .reveal-on-scroll, .reveal-on-scroll.is-visible,
+    .reveal-on-scroll * {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+      will-change: auto !important;
+    }
+
+    /* 不顯示右下角浮動「復位 100%」控制；原有表格工具列復位功能保留。 */
+    #tableResetFloating, .table-reset-floating { display: none !important; }
+
+    /* 不要每日一學下方的波浪／虛線，也不增加替代裝飾。 */
+    #dailyElementSection::after { content: none !important; display: none !important; }
+
+    /* 淺色模式：僅非元素格的綠色功能按鈕改為墨黑；深色模式及元素分類色不變。 */
+    html:not(.dark) button:not(.el-tile)[class*="bg-emerald"],
+    html:not(.dark) button:not(.el-tile)[class*="bg-green"],
+    html:not(.dark) [role="button"]:not(.el-tile)[class*="bg-emerald"],
+    html:not(.dark) [role="button"]:not(.el-tile)[class*="bg-green"],
+    html:not(.dark) .tactile-btn.bg-emerald-300,
+    html:not(.dark) .tactile-btn[class*="bg-green"] {
+      background: var(--fit-action-bg) !important;
+      background-image: none !important;
+      color: var(--fit-action-text) !important;
+      border-color: var(--fit-action-border) !important;
+      box-shadow: none !important;
+    }
+
+    /* 文字按鈕：文字可在框內換行，不能超出按鈕；圖示固定不被壓縮。 */
+    button:not(.el-tile):not(.underline):not(.nav-dock-btn),
+    [role="button"]:not(.el-tile):not(.nav-dock-btn),
+    .tactile-btn:not(.el-tile):not(.nav-dock-btn) {
+      box-sizing: border-box;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 38px;
+      padding: var(--fit-button-pad-y) var(--fit-button-pad-x) !important;
+      line-height: 1.45;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      text-overflow: clip;
+      outline-offset: 3px;
+    }
+    button .noun-icon-slot, button svg, button [data-icon],
+    [role="button"] .noun-icon-slot, [role="button"] svg {
+      flex: 0 0 auto;
+    }
+    button > span:not(.noun-icon-slot),
+    [role="button"] > span:not(.noun-icon-slot) {
+      min-width: 0;
+      max-width: 100%;
+    }
+    button:has(.noun-icon-slot), button:has(svg),
+    [role="button"]:has(.noun-icon-slot), [role="button"]:has(svg) {
+      column-gap: 8px;
+    }
+
+    /* 群組間留白：不改變既有排列方式，只避免相鄰按鈕框線互相貼住。 */
+    :is(.flex, .inline-flex):has(> .tactile-btn),
+    :is(.flex, .inline-flex):has(> button:not(.el-tile)) {
+      column-gap: var(--fit-button-gap) !important;
+      row-gap: 9px !important;
+    }
+    #categoryFilters { gap: var(--fit-button-gap) !important; }
+    #categoryFilters > *, #recentChips > *, #dailyDrawHistory > * { margin: 2px 3px; }
+
+    /* 小螢幕：有明確 title／aria-label 的圖示按鈕若空間不足，隱藏文字只留圖示。
+       headerStudyDays 是連續學習數字，不屬於功能標籤，因此保留。 */
+    @media (max-width: 520px) {
+      button[aria-label]:has(.noun-icon-slot) > span:not(.noun-icon-slot):not(#headerStudyDays),
+      button[title]:has(.noun-icon-slot) > span:not(.noun-icon-slot):not(#headerStudyDays),
+      button[aria-label]:has([data-icon]) > span:not(.noun-icon-slot):not([data-icon]):not(#headerStudyDays),
+      button[title]:has([data-icon]) > span:not(.noun-icon-slot):not([data-icon]):not(#headerStudyDays),
+      button[aria-label]:has(svg) > span:not(.noun-icon-slot):not([data-icon]):not(#headerStudyDays),
+      button[title]:has(svg) > span:not(.noun-icon-slot):not([data-icon]):not(#headerStudyDays),
+      [role="button"][aria-label]:has(.noun-icon-slot) > span:not(.noun-icon-slot),
+      [role="button"][title]:has(.noun-icon-slot) > span:not(.noun-icon-slot) {
+        display: none !important;
+      }
+      :root {
+        --fit-button-pad-y: 9px;
+        --fit-button-pad-x: 14px;
+        --fit-button-gap: 10px;
+      }
+    }
+
+    /* 固定尺寸的純圖示按鈕保留方形點擊區，不套用文字按鈕的大內距。 */
+    button.tactile-btn.w-8, button.tactile-btn.w-9,
+    button.tactile-btn.w-10, button.tactile-btn.h-8,
+    button.tactile-btn.h-9, button.tactile-btn.h-10 {
+      padding: 0 !important;
+      min-width: 2.25rem;
+      min-height: 2.25rem;
+      white-space: nowrap !important;
+    }
+
+  
+
+    /* =====================================================================
+       ELEMENTA — UNIFIED YELLOW ACTIONS / SINGLE SLIDING NAV RING
+       可自行調整的參數（集中在下方 :root）：
+       --ui-action-yellow：週期表以外功能按鈕的統一黃色底色。
+       --ui-action-yellow-dark：深色模式功能按鈕底色。
+       --ui-action-ink：按鈕文字與外框顏色。
+       --ui-action-padding-y / --ui-action-padding-x：文字與按鈕邊框的內距。
+       --ui-action-gap：同一按鈕群組之間的距離。
+       --ui-nav-ring-size：底部導航唯一滑動圓框的直徑（JS 同步使用 34px）。
+       注意：.el-tile 與 #categoryFilters 保留課本元素家族色，不套用統一黃。
+       ===================================================================== */
+    :root {
+      --ui-action-yellow: #E7C45F;
+      --ui-action-yellow-hover: #E1B94A;
+      --ui-action-yellow-border: #8A6C2B;
+      --ui-action-ink: #29251E;
+      --ui-action-padding-y: 10px;
+      --ui-action-padding-x: 18px;
+      --ui-action-gap: 11px;
+      --ui-nav-ring-size: 34px;
+      --ui-nav-ring: #D8AA3E;
+    }
+    html.dark {
+      --ui-action-yellow: #D8B65A;
+      --ui-action-yellow-hover: #E3C36B;
+      --ui-action-yellow-border: #E4C879;
+      --ui-action-ink: #241F17;
+      --ui-nav-ring: #E5C36C;
+    }
+
+    /* 扁平介面：不使用新擬態、浮凸陰影或按鈕／卡片懸停抬起。 */
+    .sketch-box, .study-tool-card, .scene-card, .family-personality-card,
+    .character-card, .lab-flask-card, #dailyElementCard, .glass-nav,
+    #nav-indicator, .nav-dock-btn, .tactile-btn, button, [role="button"],
+    .el-tile, .spring-modal-card, .soft-highlighter-block,
+    .hl-amber, .hl-mint, .hl-coral {
+      box-shadow: none !important;
+      filter: none !important;
+    }
+    .sketch-box:hover, .study-tool-card:hover, .scene-card:hover,
+    .family-personality-card:hover, .character-card:hover, .lab-flask-card:hover,
+    .tactile-btn:hover, button:hover, [role="button"]:hover,
+    .nav-dock-btn:hover, .el-tile:hover,
+    .tactile-btn:active, button:active, [role="button"]:active,
+    .nav-dock-btn:active, .el-tile:active {
+      transform: none !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+    .glass-nav {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+
+    /* 非元素格、非元素家族篩選的功能按鈕統一使用暖教材黃。
+       週期表元素格 .el-tile 與家族分類列 #categoryFilters 明確排除。 */
+    button:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button):not(#dailyElementTile):not(.underline),
+    .tactile-btn:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button):not(#dailyElementTile),
+    [role="button"]:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button) {
+      box-sizing: border-box;
+      background: var(--ui-action-yellow) !important;
+      background-image: none !important;
+      color: var(--ui-action-ink) !important;
+      border: 1.5px solid var(--ui-action-yellow-border) !important;
+      border-radius: 999px !important;
+      box-shadow: none !important;
+      filter: none !important;
+      padding: var(--ui-action-padding-y) var(--ui-action-padding-x) !important;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 40px;
+      line-height: 1.4;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      text-overflow: clip;
+      transition: background-color .16s ease, color .16s ease, border-color .16s ease !important;
+    }
+    button:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button):not(#dailyElementTile):not(.underline):hover,
+    .tactile-btn:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button):not(#dailyElementTile):hover,
+    [role="button"]:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button):hover {
+      background: var(--ui-action-yellow-hover) !important;
+      color: var(--ui-action-ink) !important;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* 圖示固定不壓縮；文字與圖示留出距離，文字不可穿出按鈕邊界。 */
+    button .noun-icon-slot, button svg, button [data-icon],
+    [role="button"] .noun-icon-slot, [role="button"] svg {
+      flex: 0 0 auto;
+    }
+    button:has(.noun-icon-slot), button:has(svg),
+    [role="button"]:has(.noun-icon-slot), [role="button"]:has(svg) {
+      column-gap: 8px;
+    }
+    button > span:not(.noun-icon-slot),
+    [role="button"] > span:not(.noun-icon-slot) {
+      min-width: 0;
+      max-width: 100%;
+    }
+    /* 原有固定方形圖示控制（如關閉、主題、快捷鍵）保留點擊尺寸，不加大內距。 */
+    button.tactile-btn.w-8, button.tactile-btn.w-9, button.tactile-btn.w-10,
+    button.tactile-btn.h-8, button.tactile-btn.h-9, button.tactile-btn.h-10 {
+      padding: 0 !important;
+      min-width: 2.25rem;
+      min-height: 2.25rem;
+      flex: 0 0 auto;
+    }
+
+    /* 所有按鈕群組保留呼吸空間；不改變原有排列方向與區塊位置。 */
+    :is(.flex, .inline-flex):has(> .tactile-btn),
+    :is(.flex, .inline-flex):has(> button:not(.el-tile)) {
+      column-gap: var(--ui-action-gap) !important;
+      row-gap: 9px !important;
+    }
+    #categoryFilters {
+      gap: 10px !important;
+      padding: 6px 8px !important;
+      scroll-padding-inline: 8px;
+    }
+    #categoryFilters .tactile-btn {
+      /* 保留每個元素家族原有的課本分類色，只補足標籤內距。 */
+      padding: 7px 12px !important;
+      min-height: 34px;
+      white-space: nowrap !important;
+      border-width: 1px !important;
+    }
+    #recentChips, #dailyDrawHistory,
+    .overflow-x-auto.no-scrollbar {
+      padding: 6px 8px !important;
+      scroll-padding-inline: 8px;
+    }
+
+    /* 底部導航：每個項目不再各自有圓形外框，僅一個黃色圓框跟隨目前頁籤。 */
+    #bottomNavDock {
+      position: relative;
+      overflow: visible !important;
+      padding: 5px 7px !important;
+      border-radius: 999px !important;
+      box-shadow: none !important;
+      background: var(--glass-bg, #F8F8F6) !important;
+    }
+    .nav-dock-btn {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex: 1 1 0%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 2px !important;
+      min-width: 0;
+      min-height: 54px;
+      padding: 7px 3px 3px !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      color: var(--text-muted, #5A5A5A) !important;
+      box-shadow: none !important;
+      transform: none !important;
+      white-space: nowrap;
+      font-size: 10px;
+      line-height: 1.2;
+      transition: color .18s ease !important;
+    }
+    .nav-dock-btn .noun-icon-slot,
+    .nav-dock-btn svg {
+      width: 18px;
+      height: 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .nav-dock-btn > span:not(.noun-icon-slot) {
+      position: relative;
+      z-index: 2;
+      display: block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: clip;
+      font-size: 10px;
+      line-height: 1.2;
+    }
+    .nav-dock-btn.is-active { color: var(--ui-action-ink) !important; }
+    #nav-indicator {
+      position: absolute;
+      top: 5px;
+      bottom: auto;
+      left: 0;
+      width: var(--ui-nav-ring-size);
+      height: var(--ui-nav-ring-size);
+      border: 2px solid var(--ui-nav-ring) !important;
+      border-radius: 50% !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      transform: none;
+      z-index: 0;
+      pointer-events: none;
+      transition: left .30s cubic-bezier(.22, 1, .36, 1) !important;
+    }
+
+    /* 窄螢幕：有無障礙名稱與圖示的功能按鈕空間不足時，只留圖示。 */
+    @media (max-width: 520px) {
+      :root {
+        --ui-action-padding-y: 9px;
+        --ui-action-padding-x: 14px;
+        --ui-action-gap: 10px;
+      }
+      button[aria-label]:not(.nav-dock-btn):has(.noun-icon-slot) > span:not(.noun-icon-slot):not([id]),
+      button[title]:not(.nav-dock-btn):has(.noun-icon-slot) > span:not(.noun-icon-slot):not([id]),
+      button[aria-label]:not(.nav-dock-btn):has(svg) > span:not(.noun-icon-slot):not([id]),
+      [role="button"][aria-label]:has(.noun-icon-slot) > span:not(.noun-icon-slot):not([id]) {
+        display: none !important;
+      }
+      .nav-dock-btn { min-height: 52px; padding-inline: 1px !important; }
+      .nav-dock-btn > span:not(.noun-icon-slot) { font-size: 9px; }
+    }
+
+    /* 不使用漸顯、波浪分隔或懸浮復位控制；保留原本內容及功能程式。 */
+    #dailyElementSection::after { content: none !important; display: none !important; }
+    .reveal-on-scroll, .reveal-on-scroll.is-visible,
+    .reveal-on-scroll * {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+      will-change: auto !important;
+    }
+    #tableResetFloating, .table-reset-floating { display: none !important; }
+
+  
+
+    /* =====================================================================
+       ELEMENTA BRAND STANDARD — SINGLE YELLOW SYSTEM
+       可自行調整的品牌參數：
+       --brand-yellow       全站唯一品牌主黃（品牌標誌、品牌副標、主要按鈕、導覽膠囊）。
+       --brand-yellow-hover 僅供主要按鈕滑鼠懸停時使用的微亮色，不取代標準主黃。
+       --brand-ink           功能按鈕的墨棕文字與外框色。
+       --brand-button-pad-*  一般功能按鈕的內距。
+       --brand-button-gap    同一群組按鈕之間的距離。
+       元素格與 #categoryFilters 完全排除，繼續使用課本家族分類色。
+       ===================================================================== */
+    :root {
+      --brand-yellow: #F5C249;
+      --brand-yellow-hover: #F8CE68;
+      --brand-ink: #26231F;
+      --brand-button-pad-y: 10px;
+      --brand-button-pad-x: 18px;
+      --brand-button-gap: 11px;
+    }
+
+    /* 品牌識別：左上角 Logo 方塊與英文副標共用完全相同的標準黃。 */
+    header .group > div:first-child {
+      background: var(--brand-yellow) !important;
+      background-image: none !important;
+      color: var(--brand-ink) !important;
+    }
+    header .group > div:nth-child(2) > div:first-child {
+      color: var(--brand-yellow) !important;
+    }
+
+    /* 一般功能按鈕預設：純白底、1.5px 墨棕框、深墨棕文字。
+       元素格、元素家族篩選、底部導航與純文字連結不受這組規則影響。 */
+    button:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button):not(#dailyElementTile):not(.underline),
+    .tactile-btn:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button):not(#dailyElementTile),
+    [role="button"]:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button):not(.character-card):not(.scene-element-chip) {
+      box-sizing: border-box;
+      background: #FFFFFF !important;
+      background-image: none !important;
+      color: var(--brand-ink) !important;
+      border: 1.5px solid var(--brand-ink) !important;
+      box-shadow: none !important;
+      filter: none !important;
+      padding: var(--brand-button-pad-y) var(--brand-button-pad-x) !important;
+      min-width: 0;
+      max-width: 100%;
+      line-height: 1.4;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-overflow: clip;
+    }
+
+    /* 未選中按鈕在 hover 時仍維持白底，避免誤認為啟用狀態。 */
+    button:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button):not(#dailyElementTile):not(.underline):hover,
+    .tactile-btn:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button):not(#dailyElementTile):hover,
+    [role="button"]:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button):not(.character-card):not(.scene-element-chip):hover {
+      background: #FFFFFF !important;
+      color: var(--brand-ink) !important;
+      border-color: var(--brand-ink) !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    /* 啟用狀態：只有被選取、按下或展開中的控制才填入標準品牌黃。 */
+    button[aria-pressed="true"]:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button),
+    [role="button"][aria-pressed="true"]:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button),
+    button.active:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button),
+    button.is-active:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button),
+    button.is-selected:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button),
+    button[aria-expanded="true"]:not(.nav-dock-btn),
+    .tactile-btn.active:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button),
+    .tactile-btn.is-active:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button),
+    .tactile-btn.is-selected:not(.el-tile):not(.nav-dock-btn):not(#categoryFilters button) {
+      background: var(--brand-yellow) !important;
+      background-image: none !important;
+      color: var(--brand-ink) !important;
+      border: 1.5px solid var(--brand-ink) !important;
+      box-shadow: none !important;
+    }
+
+    /* 主要行動按鈕：以既有強調色 class 作為 CTA 標記，統一覆蓋為品牌黃。
+       進階工具開關預設不算 CTA，只有 aria-expanded=true 時才依上方啟用規則變黃。
+       清除篩選與復位屬一般工具操作，維持白底。 */
+    .tactile-btn.bg-amber-300:not(#advancedDrawerBtn):not([data-i18n="clearFilterBtn"]):not([onclick^="resetTableView"]):not(#categoryFilters button),
+    .tactile-btn.bg-emerald-300:not(#advancedDrawerBtn),
+    .tactile-btn[class*="bg-zinc-900"],
+    .tactile-btn[class*="bg-neutral-900"],
+    .tactile-btn.bg-orange-500,
+    .tactile-btn[class*="bg-orange-600"],
+    button.primary-cta:not(.el-tile):not(.nav-dock-btn),
+    .primary-cta[role="button"] {
+      background: var(--brand-yellow) !important;
+      background-image: none !important;
+      color: var(--brand-ink) !important;
+      border: 1.5px solid var(--brand-ink) !important;
+      box-shadow: none !important;
+    }
+    .tactile-btn.bg-amber-300:not(#advancedDrawerBtn):not([data-i18n="clearFilterBtn"]):not([onclick^="resetTableView"]):not(#categoryFilters button):hover,
+    .tactile-btn.bg-emerald-300:hover,
+    .tactile-btn[class*="bg-zinc-900"]:hover,
+    .tactile-btn[class*="bg-neutral-900"]:hover,
+    .tactile-btn.bg-orange-500:hover,
+    .tactile-btn[class*="bg-orange-600"]:hover,
+    button.primary-cta:hover {
+      background: var(--brand-yellow-hover) !important;
+      color: var(--brand-ink) !important;
+      border-color: var(--brand-ink) !important;
+    }
+
+    /* 快捷溫度：選中的數值由 setQuickTemperature() 同步 .is-selected 與 aria-pressed。 */
+    button[onclick^="setQuickTemperature("].is-selected {
+      background: var(--brand-yellow) !important;
+      color: var(--brand-ink) !important;
+      border: 1.5px solid var(--brand-ink) !important;
+    }
+
+    /* 分類篩選與元素格保留課本色票；不把分類按鈕改成品牌黃。 */
+    #categoryFilters button,
+    .el-tile {
+      background-image: none;
+    }
+    #categoryFilters button {
+      border-width: 1.5px !important;
+    }
+
+    /* 所有功能按鈕保留圖示／文字間距與框線呼吸空間。 */
+    button .noun-icon-slot, button svg, button [data-icon],
+    [role="button"] .noun-icon-slot, [role="button"] svg {
+      flex: 0 0 auto;
+    }
+    button:has(.noun-icon-slot), button:has(svg),
+    [role="button"]:has(.noun-icon-slot), [role="button"]:has(svg) {
+      column-gap: 8px;
+    }
+    :is(.flex, .inline-flex):has(> .tactile-btn),
+    :is(.flex, .inline-flex):has(> button:not(.el-tile)) {
+      column-gap: var(--brand-button-gap) !important;
+      row-gap: 9px !important;
+    }
+
+    /* 底部導航：唯一品牌黃大膠囊，完整包覆目前頁籤的圖示與文字。 */
+    #bottomNavDock {
+      position: relative;
+      overflow: visible !important;
+      isolation: isolate;
+    }
+    #nav-indicator {
+      position: absolute !important;
+      top: 5px;
+      bottom: auto !important;
+      left: 0;
+      width: 0;
+      height: 0;
+      border: 0 !important;
+      border-radius: 9999px !important;
+      background: var(--brand-yellow) !important;
+      box-shadow: 0 3px 12px rgba(245, 194, 73, .24) !important;
+      transform: none !important;
+      z-index: 0;
+      pointer-events: none;
+      transition: left .32s cubic-bezier(.22, 1, .36, 1),
+                  top .32s cubic-bezier(.22, 1, .36, 1),
+                  width .32s cubic-bezier(.22, 1, .36, 1),
+                  height .32s cubic-bezier(.22, 1, .36, 1) !important;
+    }
+    .nav-dock-btn,
+    .nav-dock-btn:hover,
+    .nav-dock-btn:active {
+      position: relative;
+      z-index: 1;
+      border: 0 !important;
+      outline: 0 !important;
+      border-radius: 9999px !important;
+      background: transparent !important;
+      color: var(--text-muted, #6B645B) !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    .nav-dock-btn.is-active,
+    .nav-dock-btn[aria-current="page"] {
+      color: var(--brand-ink) !important;
+    }
+
+    /* 深色模式也沿用同一個 #F5C249 品牌黃，不另設第二套黃。 */
+    html.dark .nav-dock-btn.is-active,
+    html.dark .nav-dock-btn[aria-current="page"] {
+      color: var(--brand-ink) !important;
+    }
+
+    @media (max-width: 520px) {
+      :root {
+        --brand-button-pad-y: 9px;
+        --brand-button-pad-x: 14px;
+        --brand-button-gap: 10px;
+      }
+    }
+
+  
+
+    /* ELEMENTA refinement pass — restrained, consistent and icon-led. */
+    :root {
+      --brand-yellow: #F5C249;
+      --brand-yellow-hover: #F8CE68;
+      --brand-ink: #26231F;
+      --card-radius: 16px;
+      --focus-radius: 10px;
+    }
+    .ri, [class^="ri-"], [class*=" ri-"] {
+      color: currentColor !important;
+      vertical-align: -0.12em;
+      line-height: 1;
+    }
+    .noun-icon-slot { display:inline-flex; align-items:center; justify-content:center; color:inherit !important; }
+    .noun-icon-slot i { font-size:1.05em; color:inherit !important; }
+
+    /* All multi-line learning/content cards use a readable 16px corner radius. */
+    .sketch-box, .study-tool-card, .mnemonic-card, .mnemonic-item,
+    .chem-ref-item, .ion-card, .character-card, .album-card,
+    #dailyElementCard, #labResultContainer, #synthesisDeepDive,
+    #chemicalReferenceList > *, #moleVisualBlocks,
+    .study-tool-card .rounded-xl, .study-tool-card .rounded-2xl {
+      border-radius: var(--card-radius) !important;
+    }
+    .study-tool-card .rounded-lg, .sketch-box .rounded-lg,
+    .character-card .rounded-lg, .chem-ref-item .rounded-lg {
+      border-radius: var(--focus-radius) !important;
+    }
+    .study-tool-card, .mnemonic-card, .mnemonic-item, .chem-ref-item,
+    .ion-card, .character-card, .album-card { padding: 16px !important; }
+    .chem-ref-item, .ion-card, .mnemonic-card, .mnemonic-item,
+    .character-card, .album-card { min-width:0; overflow-wrap:anywhere; }
+
+    /* Daily Learning: no auxiliary copy, thin title frame or clipped atomic number. */
+    #dailyElementSection > .sketch-box > .flex:first-child { align-items:flex-start !important; }
+    #dailyElementSection h2 { border:0 !important; outline:0 !important; box-shadow:none !important; padding:0 !important; margin:2px 0 0 !important; }
+    #dailyElementCard { padding:16px !important; gap:16px !important; }
+    #dailyElementTile { width:68px !important; min-width:68px !important; height:68px !important; overflow:visible !important; padding:6px !important; }
+    #dailyZ { display:block; line-height:1.35 !important; min-height:14px; overflow:visible !important; }
+    #dailyElementCard > .flex { align-items:center !important; gap:14px !important; }
+    #dailyElementCard .flex-wrap { row-gap:8px !important; }
+
+    /* Mode selector uses one consistent ink border; no visible blind-test prefix. */
+    #blindModeSelect { border:1.5px solid var(--brand-ink) !important; border-radius:10px !important; background:#fff !important; color:var(--brand-ink) !important; padding:7px 10px !important; }
+    label:has(>#blindModeSelect) { border:0 !important; background:transparent !important; padding:0 !important; }
+
+    /* Zoom controls sit beneath the viewport at the frame's lower-right corner. */
+    #table-capture-area > .relative:has(#ptableViewport) { display:flex; flex-direction:column; gap:8px; }
+    #table-capture-area > .relative:has(#ptableViewport) > div:has(button[onclick^="adjustTableZoom"]) {
+      position:static !important; inset:auto !important; align-self:flex-end;
+      width:max-content; max-width:100%; margin:0 2px 0 0;
+      border-radius:12px !important; box-shadow:none !important;
+      background:#fff !important; padding:7px 10px !important;
+    }
+    #table-capture-area button[onclick^="resetTableView"] { display:none !important; }
+    #table-capture-area #ptableViewport { padding-bottom:8px !important; }
+    #table-capture-area .flex.items-center.justify-between.gap-2.text-\[11px\] { padding-top:2px !important; }
+
+    /* Reaction flask area: independent vertical rhythm for top, middle and result layers. */
+    #labResultContainer { padding:20px !important; }
+    #labResultContainer .reaction-flask, #labResultContainer .flask-stage,
+    #labResultContainer .reaction-visual, #labResultContainer .reaction-equation,
+    #labResultContainer .reaction-result { margin-block:16px !important; }
+    #labResultContainer .grid { row-gap:18px !important; }
+    #labResultContainer [class*="absolute"] { max-width:100%; }
+
+    /* Mole/atomic-mass calculator: more room around labels, fields, arrows and values. */
+    .study-tool-card label { display:flex; flex-direction:column; gap:8px !important; line-height:1.55; }
+    .study-tool-card .tool-field, .study-tool-card select, .study-tool-card input {
+      min-height:44px; padding:10px 12px !important; border:1.5px solid var(--brand-ink) !important;
+      border-radius:10px !important; line-height:1.45; background:#fff;
+    }
+    #moleElementSelect, #moleInputMode, #moleInputAmount { margin-top:3px; }
+    #moleMassResult, #moleAmountResult { padding:8px 4px; line-height:1.5; }
+    #moleVisualBlocks { padding:14px !important; }
+    .study-tool-card .grid { column-gap:14px !important; row-gap:14px !important; }
+
+    /* Unselected controls remain white; advanced tools and selected states use brand yellow. */
+    #advancedDrawerBtn, #advancedDrawerBtn[aria-expanded="true"] { background:var(--brand-yellow) !important; color:var(--brand-ink) !important; }
+    #categoryFilters button:not(.active):not(.is-active):not([aria-pressed="true"]) {
+      background:#fff !important; color:var(--brand-ink) !important; border:1.5px solid var(--brand-ink) !important;
+    }
+    .el-tile[class*="bg-emerald-100"], .el-tile[class*="bg-teal-100"] {
+      background:#CBE5DC !important; color:#26231F !important; border-color:#58746A !important;
+    }
+    #bottomNavDock #nav-indicator { border-radius:9999px !important; background:#F5C249 !important; }
+
+    @media (max-width:640px) {
+      .study-tool-card, .mnemonic-card, .mnemonic-item, .chem-ref-item,
+      .ion-card, .character-card, .album-card { padding:14px !important; }
+      #dailyElementCard { padding:14px !important; }
+    }
+
+
+    /* Explicit card targets used by generated content templates. */
+    #mnemonicCardsGrid > *, .character-album-grid > .character-card,
+    #chemicalReferenceList > .chem-ref-item { border-radius:16px !important; padding:16px !important; }
+    #labResultContainer > .grid { align-items:start !important; row-gap:24px !important; }
+    #labResultContainer .lab-flask-card { gap:16px !important; padding:20px !important; min-height:280px; }
+    #labResultContainer .lab-flask-card svg { display:block; margin:10px auto 14px; }
+    #labResultContainer .lab-flask-card > div { margin-top:8px !important; padding:10px 14px !important; border-radius:10px !important; }
+    #labResultContainer .soft-highlighter-block { margin-block:16px !important; padding:16px !important; border-radius:16px !important; }
+    #labResultContainer .grid.grid-cols-1.sm\:grid-cols-2 > div { padding:16px !important; border-radius:10px !important; }
+
+
+  /* =====================================================================
+     ELEMENTA FINAL CONSISTENCY PASS — applied after all legacy styles
+     ===================================================================== */
+  :root {
+    --brand-yellow: #F5C249 !important;
+    --brand-yellow-hover: #F5C249 !important;
+    --brand-ink: #26231F;
+    --card-radius: 16px;
+    --inner-radius: 10px;
+  }
+
+  /* Brand yellow is one exact solid value across identity and selected states. */
+  header .group > div:first-child,
+  header .group > div:nth-child(2) > div:first-child,
+  #nav-indicator,
+  #advancedDrawerBtn,
+  button.primary-cta:not(.el-tile),
+  .primary-cta[role="button"] {
+    background: #F5C249 !important;
+    background-image: none !important;
+    color: #26231F !important;
+  }
+  header .group > div:nth-child(2) > div:first-child { color:#F5C249 !important; }
+
+  /* Default controls: white fill + 1.5px dark-ink outline. */
+  button:not(.el-tile):not(.nav-dock-btn):not(#dailyElementTile),
+  [role="button"]:not(.el-tile):not(.nav-dock-btn),
+  .tactile-btn {
+    border: 1.5px solid #26231F !important;
+    border-radius: 10px;
+    background-color: #fff !important;
+    background-image: none !important;
+    color: #26231F !important;
+    box-shadow: none !important;
+  }
+  html.dark button:not(.el-tile):not(.nav-dock-btn):not(#dailyElementTile),
+  html.dark [role="button"]:not(.el-tile):not(.nav-dock-btn),
+  html.dark .tactile-btn {
+    background-color: #292E38 !important;
+    color: #F5F1E8 !important;
+    border-color: #BDB4A6 !important;
+  }
+  /* Only selected / active / primary actions are yellow. */
+  button.active:not(.el-tile), button.is-active:not(.el-tile),
+  button[aria-pressed="true"]:not(.el-tile),
+  button[aria-selected="true"]:not(.el-tile),
+  button.primary-cta:not(.el-tile),
+  [role="button"].active:not(.el-tile),
+  [role="button"][aria-pressed="true"]:not(.el-tile),
+  .tactile-btn.bg-amber-300:not(#dailyElementTile):not(#advancedDrawerBtn):not([onclick^="clearAllFilters"]):not([data-i18n="clearFilterBtn"]),
+  .tactile-btn.bg-amber-400:not(#dailyElementTile),
+  .tactile-btn.is-selected:not(#dailyElementTile),
+  .tactile-btn.bg-emerald-300:not(#dailyElementTile),
+  #labModeNormal[aria-pressed="true"],
+  #advancedDrawerBtn {
+    background: #F5C249 !important;
+    background-image: none !important;
+    color: #26231F !important;
+    border-color: #26231F !important;
+  }
+  #categoryFilters button:not(.active):not(.is-active):not([aria-pressed="true"]),
+  #recentChips button:not(.active):not(.is-active):not([aria-pressed="true"]),
+  #dailyDrawHistory button:not(.active):not(.is-active):not([aria-pressed="true"]) {
+    background: #fff !important;
+    color: #26231F !important;
+    border: 1.5px solid #26231F !important;
+  }
+  #categoryFilters button.active, #categoryFilters button.is-active,
+  #categoryFilters button[aria-pressed="true"],
+  #categoryFilters button:not(.opacity-85) { background:#F5C249 !important; color:#26231F !important; border-color:#26231F !important; }
+  #categoryFilters button[data-category="metalloid"]:not([aria-pressed="true"]) { background:#CBE5DC !important; color:#26231F !important; border-color:#58746A !important; }
+  #advancedDrawerBtn, #advancedDrawerBtn[aria-expanded="true"] {
+    background:#F5C249 !important; color:#26231F !important; border-color:#26231F !important;
+  }
+
+  /* All multiline cards and content panels are rounded rectangles, never capsules. */
+  .sketch-box, .study-tool-card, .scene-card, .family-personality-card,
+  .character-card, .album-card, .mnemonic-card, .mnemonic-item,
+  .chem-ref-item, .ion-card, .lab-flask-card, #dailyElementCard,
+  #labResultContainer, #synthesisDeepDive, #moleVisualBlocks,
+  #chemicalReferenceList > *, #mnemonicCardsGrid > *,
+  .character-album-grid > *, [class*="formula"], [class*="equation"],
+  [class*="memory-card"], [class*="oxidation-card"], [class*="ion-card"] {
+    box-sizing: border-box !important;
+    border-radius: 16px !important;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .sketch-box, .study-tool-card, .scene-card, .family-personality-card,
+  .character-card, .album-card, .mnemonic-card, .mnemonic-item,
+  .chem-ref-item, .ion-card, .lab-flask-card, #dailyElementCard,
+  #labResultContainer { padding: 16px !important; }
+  /* In-card formula / emphasis blocks remain compact 10px rectangles. */
+  .sketch-box .rounded-lg, .study-tool-card .rounded-lg,
+  .character-card .rounded-lg, .chem-ref-item .rounded-lg,
+  .formula-block, .formula-strip, .equation-block, .ion-formula,
+  .oxidation-state-block, .soft-highlighter-block,
+  .hl-amber, .hl-mint, .hl-coral {
+    border-radius: 10px !important;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  /* Avoid text and badges touching card edges. */
+  .mnemonic-card > *, .mnemonic-item > *, .ion-card > *,
+  .character-card > *, .album-card > *, .chem-ref-item > * { min-width:0; }
+  .tool-chip, .badge, .rounded-full:not(button):not(.nav-dock-btn) { max-width:100%; }
+
+  /* Metalloid category keeps the quiet sage-teal family color. */
+  .el-tile[data-category="metalloid"],
+  [data-category="metalloid"],
+  .cat-metalloid, .category-metalloid,
+  .metalloid-swatch, [data-family="metalloid"] {
+    background-color:#CBE5DC !important;
+    color:#26231F !important;
+    border-color:#58746A !important;
+  }
+  .el-tile[class*="bg-emerald-100"], .el-tile[class*="bg-teal-100"] {
+    background-color:#CBE5DC !important; color:#26231F !important; border-color:#58746A !important;
+  }
+
+  /* RemixIcon line glyphs inherit their surrounding text color. */
+  .ri, [class^="ri-"], [class*=" ri-"] { color:currentColor !important; }
+  .noun-icon-slot { color:inherit !important; display:inline-flex; align-items:center; justify-content:center; }
+  .noun-icon-slot i { color:inherit !important; font-style:normal; }
+
+  /* No expanding yellow ripple; use a restrained 0.98 press response. */
+  .ripple-wave { display:none !important; animation:none !important; }
+  .tactile-btn, button, [role="button"] { -webkit-tap-highlight-color:transparent; }
+  .tactile-btn:active, button:not(.el-tile):not(.nav-dock-btn):active,
+  [role="button"]:not(.el-tile):not(.nav-dock-btn):active {
+    transform:scale(.98) !important;
+    box-shadow:none !important;
+  }
+  .tactile-btn:hover, button:hover, [role="button"]:hover { transform:none !important; box-shadow:none !important; }
+
+  /* One moving yellow capsule wraps the active navigation icon AND label. */
+  #bottomNavDock {
+    position:relative !important; isolation:isolate; overflow:hidden !important;
+    display:flex; align-items:stretch; gap:0; padding:5px !important;
+    border-radius:9999px !important; background:#fff !important;
+  }
+  html.dark #bottomNavDock { background:#292E38 !important; }
+  #bottomNavDock .nav-dock-btn {
+    position:relative; z-index:1; flex:1 1 0; min-width:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:3px !important; min-height:58px; padding:7px 3px !important;
+    border:0 !important; border-radius:9999px !important;
+    background:transparent !important; color:#514B43 !important;
+    box-shadow:none !important; transform:none !important;
+  }
+  #bottomNavDock .nav-dock-btn.is-active { color:#26231F !important; }
+  #bottomNavDock .nav-dock-btn .noun-icon-slot,
+  #bottomNavDock .nav-dock-btn > span:not(.noun-icon-slot) { position:relative; z-index:2; }
+  #bottomNavDock #nav-indicator {
+    position:absolute !important; z-index:0 !important; pointer-events:none;
+    top:5px !important; bottom:auto !important; height:calc(100% - 10px) !important;
+    border:0 !important; border-radius:9999px !important;
+    background:#F5C249 !important; box-shadow:none !important;
+    transition:left .28s ease, width .28s ease, top .28s ease !important;
+  }
+
+  /* Zoom controls are a separate right-aligned toolbar below the viewport. */
+  #ptableViewAndControls { display:flex !important; flex-direction:column !important; gap:9px !important; }
+  #ptableViewport { padding-bottom:8px !important; }
+  #ptableZoomControls {
+    position:static !important; inset:auto !important; align-self:flex-end !important;
+    display:flex !important; align-items:center; justify-content:flex-end;
+    width:max-content; max-width:100%; margin:0 2px 0 0;
+    border-radius:10px !important; padding:6px 9px !important;
+    background:#fff !important; box-shadow:none !important;
+  }
+  #ptableZoomControls button { min-width:32px; min-height:32px; padding:4px !important; border-radius:8px !important; }
+  #tableResetFloating, .table-reset-floating,
+  #ptableZoomControls button[onclick^="resetTableView"] { display:none !important; }
+
+  /* Daily learning title and card align to one left edge with calm vertical rhythm. */
+  #dailyElementSection { margin-inline:0 !important; }
+  #dailyElementSection > .reveal-on-scroll {
+    border:0 !important; outline:0 !important; box-shadow:none !important;
+    background:transparent !important; padding:0 !important;
+    display:flex; flex-direction:column; align-items:stretch; gap:16px !important;
+  }
+  #dailyElementSection h2 { border:0 !important; outline:0 !important; box-shadow:none !important; padding:0 !important; margin:0 !important; }
+  #dailyElementCard { margin:0 !important; padding:16px !important; gap:16px !important; }
+  #dailyElementTile { flex:0 0 68px; width:68px !important; height:68px !important; min-width:68px !important; padding:6px !important; overflow:visible !important; }
+  #dailyZ { display:block; min-height:14px; line-height:1.35 !important; overflow:visible !important; }
+  #dailyHistoryPanel { margin-top:8px !important; padding-top:14px !important; }
+  #dailyDrawHistory { padding:5px 2px !important; gap:8px !important; }
+
+  /* Blind-mode selector is a plain select, without a surrounding pill label. */
+  #blindModeSelect { border:1.5px solid #26231F !important; border-radius:10px !important; background:#fff !important; color:#26231F !important; padding:7px 10px !important; }
+  label:has(>#blindModeSelect) { border:0 !important; background:transparent !important; padding:0 !important; }
+
+  /* Reaction equation, flask, icon and drag hint receive independent spacing. */
+  #labResultContainer { display:block; padding:20px !important; }
+  #labResultContainer .grid { align-items:start !important; row-gap:24px !important; }
+  #labResultContainer .lab-flask-card { padding:20px !important; min-height:280px; gap:16px !important; }
+  #labResultContainer svg { display:block; max-width:100%; margin:14px auto 18px !important; }
+  #labResultContainer [class*="absolute"] { max-width:100%; }
+  #labResultContainer .soft-highlighter-block { margin-block:16px !important; padding:16px !important; border-radius:10px !important; }
+  [data-i18n="labDragHint"], .lab-drag-hint { display:inline-flex; margin-top:14px !important; padding:8px 12px !important; border-radius:10px !important; }
+
+  /* Form fields: labels, controls and text have consistent breathing room. */
+  label:has(>input), label:has(>select), label:has(>textarea),
+  .study-tool-card label, .tool-form label {
+    display:flex; flex-direction:column; align-items:stretch; gap:8px !important;
+    line-height:1.45; min-width:0;
+  }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea, .tool-field {
+    box-sizing:border-box; min-width:0; max-width:100%;
+    padding:10px 12px !important; line-height:1.5 !important;
+    border-radius:10px !important;
+  }
+  #moleElementSelect, #moleInputMode, #moleInputAmount { margin-top:4px !important; }
+  #moleVisualBlocks { padding:16px !important; border-radius:16px !important; }
+  .study-tool-card .grid { column-gap:16px !important; row-gap:16px !important; }
+
+  /* Ensure no clipping from legacy fixed widths or edge-hugging margins. */
+  .sketch-box, .study-tool-card, .scene-card, .family-personality-card,
+  .character-card, .lab-flask-card, .mnemonic-card, .mnemonic-item,
+  .chem-ref-item, .ion-card { max-width:100%; overflow:visible; }
+  @media (max-width:640px) {
+    .sketch-box, .study-tool-card, .scene-card, .family-personality-card,
+    .character-card, .lab-flask-card, .mnemonic-card, .mnemonic-item,
+    .chem-ref-item, .ion-card, #dailyElementCard, #labResultContainer { padding:14px !important; }
+    #ptableZoomControls { padding:5px 7px !important; }
+    #dailyElementCard { align-items:stretch !important; }
+  }
+
+</style>
 </head>
 <body class="antialiased selection:bg-amber-300 selection:text-zinc-900 pb-36">
 
@@ -646,11 +2671,17 @@
        MAIN CONTENT VIEWS
        ======================================================================== -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4">
-    <section id="dailyElementSection" class="max-w-7xl mx-auto px-3 sm:px-6 pt-3" aria-label="每日一學">
-      <div class="sketch-box rounded-2xl p-3 sm:p-4 space-y-2">
+    <!-- ======================================================================
+         TAB 1: PERIODIC TABLE + COMPACT TOOLBAR + ADVANCED DRAWER + BOTTOM EXPORT
+         ====================================================================== -->
+    <section id="view-table" class="tab-view space-y-3.5">
+
+      <!-- Daily Learning is intentionally rendered once, inside the periodic-table view,
+           immediately below the page header and above the element search field. -->
+    <section id="dailyElementSection" class="space-y-2" aria-label="每日一學">
+      <div class="reveal-on-scroll sketch-box rounded-2xl p-3 sm:p-4 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div><span class="text-[10px] tracking-widest font-mono font-black text-amber-700 dark:text-amber-300">DAILY ELEMENT DISCOVERY</span><h2 class="text-base sm:text-lg font-black">每日一學｜探索今天的元素</h2></div>
-          <span class="text-[10px] opacity-65">每日抽卡、記錄探索歷史，並可加入收藏</span>
         </div>
         <!-- 3. Element of the Day & Fun Trivia Card -->
               <div id="dailyElementCard" class="p-3.5 rounded-2xl border border-current/20 bg-amber-50/50 dark:bg-[#292E38]/60 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -662,11 +2693,11 @@
                   </button>
 
                   <div class="space-y-1">
+                    <span id="dailyLifeTag" class="hidden" aria-hidden="true"></span>
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-current text-[10px] font-mono font-bold bg-amber-300 text-zinc-950">
                         <span class="noun-icon-slot" data-icon="sparkles"></span> <span data-i18n="dailyBadge">每日一元素．趣味冷知識</span>
                       </span>
-                      <span id="dailyLifeTag" class="text-[11px] font-bold opacity-75">智慧型手機與衛星抗腐蝕鍍金接點</span>
                     </div>
                     <p id="dailyTriviaText" class="text-xs font-medium leading-relaxed"></p>
                   </div>
@@ -689,11 +2720,6 @@
       </div>
     </section>
 
-
-    <!-- ======================================================================
-         TAB 1: PERIODIC TABLE + COMPACT TOOLBAR + ADVANCED DRAWER + BOTTOM EXPORT
-         ====================================================================== -->
-    <section id="view-table" class="tab-view space-y-3.5">
 
       <!-- Compact Primary Action Bar (搜尋、必考重點、進階工具抽屜開關) -->
       <div class="reveal-on-scroll sketch-box rounded-2xl p-3 sm:p-4 space-y-3">
@@ -724,7 +2750,6 @@
               <span class="noun-icon-slot" data-icon="bookmark"></span> <span data-i18n="chipBookmark">收藏</span>
             </button>
             <label class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-1.5 rounded-full border border-current/20 bg-white dark:bg-[#292E38]">
-              <span>盲測</span>
               <select id="blindModeSelect" onchange="setBlindMode(this.value)" class="bg-transparent max-w-[118px] outline-none">
                 <option value="off">正常顯示</option><option value="name">隱藏名稱</option><option value="symbol">隱藏符號</option>
               </select>
@@ -830,7 +2855,7 @@
         </div>
       </div>
 
-      <!-- Interactive 118-Element Periodic Table with Scoped Pinch-to-Zoom (50% - 180%) & Floating Reset View Button -->
+      <!-- Interactive 118-Element Periodic Table with Scoped Pinch-to-Zoom (10% - 100%) -->
       <div id="table-capture-area" class="reveal-on-scroll sketch-box rounded-2xl p-3 sm:p-5 space-y-2.5 relative">
         <div id="activeFilterBanner" class="hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl border-[1.5px] bg-amber-300/35 text-xs font-black" style="border-color: var(--border-ink);">
           <span id="activeFilterText"></span>
@@ -838,26 +2863,21 @@
         </div>
 
         <!-- Scoped Viewport Container -->
-        <div class="relative">
+        <div id="ptableViewAndControls" class="flex flex-col gap-2">
           <div id="ptableViewport" class="ptable-viewport table-scroll pb-10">
             <div id="ptableZoomStage" class="ptable-zoom-stage">
               <div id="periodicTableGrid" class="ptable-grid select-none"></div>
             </div>
           </div>
 
-          <!-- Floating Bottom-Right Viewport Controls: Zoom +/- (50% min) & One-Tap Reset View -->
-          <div class="absolute bottom-2.5 right-2.5 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full glass-nav border-[1.5px] shadow-lg" style="border-color: var(--border-ink);">
-            <button onclick="adjustTableZoom(-0.15)" class="tactile-btn w-7 h-7 rounded-full border bg-white dark:bg-[#292E38] flex items-center justify-center" aria-label="Zoom Out" title="縮小 (最低 50%)">
+          <!-- Periodic-table zoom controls: separate toolbar below the table, aligned right -->
+          <div id="ptableZoomControls" class="flex items-center justify-end gap-1.5 px-2.5 py-1.5 rounded-xl border-[1.5px] bg-white dark:bg-[#292E38]" style="border-color: var(--border-ink);">
+            <button onclick="adjustTableZoom(-0.1)" class="tactile-btn w-7 h-7 rounded-full border bg-white dark:bg-[#292E38] flex items-center justify-center" aria-label="Zoom Out" title="縮小（最低 10%）">
               <span class="noun-icon-slot" data-icon="zoomOut"></span>
             </button>
             <span id="zoomLevelBadge" class="font-mono text-[11px] font-black px-1.5 min-w-[42px] text-center">100%</span>
-            <button onclick="adjustTableZoom(0.15)" class="tactile-btn w-7 h-7 rounded-full border bg-white dark:bg-[#292E38] flex items-center justify-center" aria-label="Zoom In" title="放大">
+            <button onclick="adjustTableZoom(0.1)" class="tactile-btn w-7 h-7 rounded-full border bg-white dark:bg-[#292E38] flex items-center justify-center" aria-label="Zoom In" title="放大">
               <span class="noun-icon-slot" data-icon="zoomIn"></span>
-            </button>
-            <div class="w-[1px] h-4 bg-current/20 mx-0.5"></div>
-            <button onclick="resetTableView()" class="tactile-btn px-2.5 py-1 rounded-full border bg-amber-300 text-zinc-950 text-[11px] font-black inline-flex items-center gap-1" title="一鍵回到頂部／復位 (100%)">
-              <span class="noun-icon-slot" data-icon="resetView"></span>
-              <span data-i18n="resetViewBtn">復位</span>
             </button>
           </div>
         </div>
@@ -866,7 +2886,7 @@
         <div class="flex items-center justify-between gap-2 text-[11px] opacity-75 pt-0.5">
           <span class="inline-flex items-center gap-1.5 font-medium">
             <span class="noun-icon-slot text-amber-600 dark:text-amber-300" data-icon="handTouch"></span>
-            <span data-i18n="touchGuideTip">提示：週期表區內支援雙指局部縮放（最低 50%），點擊右下角「復位」一鍵回原點。</span>
+            <span data-i18n="touchGuideTip">提示：週期表支援局部縮放，範圍 10%–100%；可使用下方控制列調整。</span>
           </span>
         </div>
       </div>
@@ -1061,7 +3081,7 @@
         ondrop="handleLabDrop(event)"
         class="reveal-on-scroll sketch-box rounded-2xl p-5 sm:p-7 transition-all scroll-mt-28"></div>
       <section class="study-tool-card space-y-3 reveal-on-scroll">
-        <div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-lg font-black">🧪 最近合成紀錄</h3><p class="text-xs opacity-70">保留最近六組配對，點擊膠囊即可重新播放判定與結果。</p></div><span class="text-[10px] opacity-60">本機保存</span></div>
+        <div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-lg font-black"><i class="ri-flask-line" aria-hidden="true"></i> 最近合成紀錄</h3><p class="text-xs opacity-70">保留最近六組配對，點擊膠囊即可重新播放判定與結果。</p></div><span class="text-[10px] opacity-60">本機保存</span></div>
         <div id="synthesisHistoryList" class="flex flex-wrap gap-2" aria-live="polite"></div>
         <div class="flex flex-wrap items-center gap-2 text-xs"><span class="font-black">反應觀察模式</span><button id="labModeNormal" onclick="setLabAnimationMode('normal')" class="tactile-btn px-3 py-1.5 border rounded-lg bg-amber-300 text-zinc-950 font-bold">一般觀察</button><button id="labModeSlow" onclick="setLabAnimationMode('slow')" class="tactile-btn px-3 py-1.5 border rounded-lg font-bold">慢動作拆解</button></div>
         <div id="synthesisDeepDive" class="hidden rounded-xl border border-current/15 p-3 space-y-2" aria-live="polite"></div>
@@ -1153,7 +3173,7 @@
         <div class="study-tool-card space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-black text-sm">⚡ 60 秒快問快打</div>
+              <div class="font-black text-sm"><i class="ri-flashlight-line" aria-hidden="true"></i> 60 秒快問快打</div>
               <p class="text-[11px] opacity-70 mt-0.5">限時辨認元素符號與中文名稱；答題後自動接續下一題。</p>
             </div>
             <div class="flex items-center gap-2">
@@ -1218,7 +3238,7 @@
 
       <div class="study-tool-card space-y-3 reveal-on-scroll">
         <div class="flex flex-wrap justify-between items-center gap-2">
-          <div><h3 class="text-lg font-black">📚 自訂複習卡組｜段考範圍清單</h3><p class="text-xs opacity-70">勾選元素後自動儲存；可套用到週期表篩選，或在測驗頁限定抽考。</p></div>
+          <div><h3 class="text-lg font-black"><i class="ri-book-open-line" aria-hidden="true"></i> 自訂複習卡組｜段考範圍清單</h3><p class="text-xs opacity-70">勾選元素後自動儲存；可套用到週期表篩選，或在測驗頁限定抽考。</p></div>
           <span id="reviewSetCount" class="tool-chip">已選 0 / 118</span>
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
@@ -1238,14 +3258,14 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <section class="study-tool-card space-y-3 reveal-on-scroll">
-          <div><h3 class="text-lg font-black">🧪 常見離子・酸鹼鹽速查</h3><p class="text-xs opacity-70">可搜尋化學式、名稱、陽離子或陰離子。</p></div>
+          <div><h3 class="text-lg font-black"><i class="ri-flask-line" aria-hidden="true"></i> 常見離子・酸鹼鹽速查</h3><p class="text-xs opacity-70">可搜尋化學式、名稱、陽離子或陰離子。</p></div>
           <input id="chemicalSearch" class="tool-field" type="search" placeholder="例如 NaCl、碳酸氫鈉、SO₄²⁻…" oninput="renderChemicalReference()" />
           <div id="chemicalReferenceList" class="chem-ref-list"></div>
           <p class="text-[10px] opacity-60">註：酸鹼名稱與離子電荷依常見水溶液化學表示；酸的化學式不代表其在所有條件下的解離比例。</p>
         </section>
 
         <section class="study-tool-card space-y-3 reveal-on-scroll">
-          <div><h3 class="text-lg font-black">⚖️ 莫耳數・原子量視覺換算器</h3><p class="text-xs opacity-70">依元素相對原子質量換算質量、莫耳數與粒子數。</p></div>
+          <div><h3 class="text-lg font-black"><i class="ri-scales-3-line" aria-hidden="true"></i> 莫耳數・原子量視覺換算器</h3><p class="text-xs opacity-70">依元素相對原子質量換算質量、莫耳數與粒子數。</p></div>
           <div class="grid grid-cols-2 gap-2">
             <label class="text-xs font-bold space-y-1">選擇元素<select id="moleElementSelect" class="tool-field" onchange="updateMoleCalculator()"></select></label>
             <label class="text-xs font-bold space-y-1">輸入單位<select id="moleInputMode" class="tool-field" onchange="updateMoleCalculator()"><option value="mass">質量（g）</option><option value="moles">莫耳數（mol）</option></select></label>
@@ -1265,7 +3285,7 @@
       </div>
 
       <section class="study-tool-card space-y-3 reveal-on-scroll">
-        <div><h3 class="text-lg font-black">🔥 焰色反應・光譜色帶模擬器</h3><p class="text-xs opacity-70">選取元素查看教學用火焰顏色與代表性光譜線；這是示意模擬，不取代實驗觀察。</p></div>
+        <div><h3 class="text-lg font-black"><i class="ri-fire-line" aria-hidden="true"></i> 焰色反應・光譜色帶模擬器</h3><p class="text-xs opacity-70">選取元素查看教學用火焰顏色與代表性光譜線；這是示意模擬，不取代實驗觀察。</p></div>
         <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-4 items-center">
           <label class="text-xs font-bold space-y-1">選擇元素<select id="flameElementSelect" class="tool-field" onchange="updateFlamePreview()"><option value="Li">鋰 Li</option><option value="Na">鈉 Na</option><option value="K">鉀 K</option><option value="Ca">鈣 Ca</option><option value="Cu">銅 Cu</option><option value="Ba">鋇 Ba</option></select></label>
           <div class="flex items-center gap-4 rounded-xl p-3 bg-zinc-950 text-white min-h-[145px]">
@@ -1278,14 +3298,14 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <section class="study-tool-card space-y-3 reveal-on-scroll">
-          <div><h3 class="text-lg font-black">📝 隨堂小考純文字出題器</h3><p class="text-xs opacity-70">產生可直接複製的題目、答案與簡要解析；選用段考卡組時會優先依照該範圍出題。</p></div>
+          <div><h3 class="text-lg font-black"><i class="ri-file-edit-line" aria-hidden="true"></i> 隨堂小考純文字出題器</h3><p class="text-xs opacity-70">產生可直接複製的題目、答案與簡要解析；選用段考卡組時會優先依照該範圍出題。</p></div>
           <div class="flex items-center gap-2"><label class="text-xs font-bold flex-1">題數<select id="plainQuizCount" class="tool-field"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label><button onclick="generatePlainTextQuiz()" class="tactile-btn self-end px-4 py-2.5 rounded-xl border bg-amber-300 text-zinc-950 text-xs font-black">產生小考題目</button></div>
           <textarea id="plainQuizOutput" class="tool-field min-h-[230px] resize-y font-mono text-xs leading-relaxed" placeholder="按下「產生小考題目」後，題目與詳解會出現在這裡。"></textarea>
           <button onclick="copyPlainTextQuiz()" class="tactile-btn w-full px-3 py-2 rounded-lg border text-xs font-bold">複製題目與詳解</button>
         </section>
 
         <section class="study-tool-card space-y-3 reveal-on-scroll">
-          <div><h3 class="text-lg font-black">📲 安裝 ELEMENTA・離線使用</h3><p class="text-xs opacity-70">安裝到手機主畫面後，可離線查詢元素、開啟圖鑑與使用內建測驗。第一次安裝及更新需要網路。</p></div>
+          <div><h3 class="text-lg font-black"><i class="ri-smartphone-line" aria-hidden="true"></i> 安裝 ELEMENTA・離線使用</h3><p class="text-xs opacity-70">安裝到手機主畫面後，可離線查詢元素、開啟圖鑑與使用內建測驗。第一次安裝及更新需要網路。</p></div>
           <div id="pwaStatus" class="rounded-xl border border-current/15 p-3 text-xs" aria-live="polite">正在檢查離線支援狀態…</div>
           <button id="pwaInstallBtn" onclick="requestPWAInstall()" class="tactile-btn w-full px-3 py-2.5 rounded-xl border bg-amber-300 text-zinc-950 text-xs font-black">安裝／加入主畫面</button>
           <p class="text-[10px] opacity-60">PWA 安裝須由 HTTPS 網站或 localhost 開啟；直接以 file:// 開啟 HTML 時，瀏覽器不允許註冊 Service Worker。</p>
@@ -1294,17 +3314,17 @@
 
       <section class="study-tool-card space-y-4 reveal-on-scroll">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div><span class="text-[10px] tracking-widest font-mono opacity-65">ELEMENTA QUEST & REWARD HUB</span><h3 class="text-xl sm:text-2xl font-black">🏆 學習成就與金幣商店</h3><p class="text-xs opacity-70">答題可累積金幣、速度紀錄與連勝徽章；所有遊戲進度只保存在本機。</p></div>
+          <div><span class="text-[10px] tracking-widest font-mono opacity-65">ELEMENTA QUEST & REWARD HUB</span><h3 class="text-xl sm:text-2xl font-black"><i class="ri-trophy-line" aria-hidden="true"></i> 學習成就與金幣商店</h3><p class="text-xs opacity-70">答題可累積金幣、速度紀錄與連勝徽章；所有遊戲進度只保存在本機。</p></div>
           <div class="rounded-xl px-4 py-3 bg-amber-300 text-zinc-950 text-center min-w-[110px]"><div class="text-[10px] font-black">我的金幣</div><div id="gameCoinBalance" class="font-mono text-2xl font-black">30</div></div>
         </div>
         <div><div class="text-xs font-black mb-2">已解鎖成就徽章</div><div id="gameAchievementList" class="flex flex-wrap gap-2"></div></div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <div class="rounded-xl border border-current/15 p-3 space-y-2"><h4 class="font-black text-sm">🧰 實驗室道具商店</h4><p class="text-[10px] opacity-65">道具僅作為遊戲圖鑑與學習提示，不代表真實實驗操作教學。</p><div id="labItemShop" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div></div>
-          <div class="rounded-xl border border-current/15 p-3 space-y-2"><h4 class="font-black text-sm">🎒 已獲得的實驗室道具</h4><div id="ownedLabItems" class="flex flex-wrap gap-2"></div></div>
+          <div class="rounded-xl border border-current/15 p-3 space-y-2"><h4 class="font-black text-sm"><i class="ri-tool-line" aria-hidden="true"></i> 實驗室道具商店</h4><p class="text-[10px] opacity-65">道具僅作為遊戲圖鑑與學習提示，不代表真實實驗操作教學。</p><div id="labItemShop" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div></div>
+          <div class="rounded-xl border border-current/15 p-3 space-y-2"><h4 class="font-black text-sm"><i class="ri-archive-line" aria-hidden="true"></i> 已獲得的實驗室道具</h4><div id="ownedLabItems" class="flex flex-wrap gap-2"></div></div>
         </div>
       </section>
       <section class="study-tool-card space-y-3 reveal-on-scroll">
-        <div class="flex flex-wrap justify-between items-center gap-2"><div><span class="text-[10px] tracking-widest font-mono opacity-65">118 ELEMENT PERSONA ALBUM</span><h3 class="text-xl sm:text-2xl font-black">✨ 118 種元素擬人圖鑑</h3><p class="text-xs opacity-70">每位角色均依對應元素的族別、電子結構、性質與應用建立故事設定。</p></div><span id="characterAlbumProgress" class="tool-chip">已獲得 3 / 118</span></div>
+        <div class="flex flex-wrap justify-between items-center gap-2"><div><span class="text-[10px] tracking-widest font-mono opacity-65">118 ELEMENT PERSONA ALBUM</span><h3 class="text-xl sm:text-2xl font-black"><i class="ri-sparkling-line" aria-hidden="true"></i> 118 種元素擬人圖鑑</h3><p class="text-xs opacity-70">每位角色均依對應元素的族別、電子結構、性質與應用建立故事設定。</p></div><span id="characterAlbumProgress" class="tool-chip">已獲得 3 / 118</span></div>
         <div class="flex flex-wrap items-center gap-2"><label class="text-xs font-bold">圖鑑篩選<select id="characterAlbumFilter" class="tool-field !w-auto !py-1.5" onchange="renderCharacterAlbum()"><option value="all">全部角色</option><option value="owned">已獲得</option><option value="locked">未獲得</option></select></label><input id="characterAlbumSearch" class="tool-field flex-1 min-w-[160px]" type="search" placeholder="搜尋元素、符號、角色…" oninput="renderCharacterAlbum()" /></div>
         <div id="characterAlbumGrid" class="character-album-grid"></div>
         <div id="characterProfilePanel" class="hidden rounded-2xl border-2 border-amber-400/70 p-4 space-y-3 bg-amber-50/50 dark:bg-[#292E38]" aria-live="polite"></div>
@@ -1494,10 +3514,7 @@
       </div>
     </div>
   </div>
-
-  <button id="tableResetFloating" onclick="resetTableView()" class="table-reset-floating tactile-btn" aria-label="復位週期表視角">↺ <span>復位 100%</span></button>
-
-  <div id="shortcutHelpModal" class="spring-backdrop fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 p-4" onclick="if(event.target.id==='shortcutHelpModal') closeShortcutHelp()">
+<div id="shortcutHelpModal" class="spring-backdrop fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 p-4" onclick="if(event.target.id==='shortcutHelpModal') closeShortcutHelp()">
     <div class="spring-modal-card w-full max-w-md rounded-2xl sketch-box bg-[#FAF9F6] dark:bg-[#1F232B] p-5 space-y-4">
       <div class="flex items-center justify-between"><h3 class="text-xl font-black">桌機鍵盤快捷鍵</h3><button onclick="closeShortcutHelp()" class="tactile-btn px-3 py-1 rounded-lg border text-xs font-bold">關閉</button></div>
       <div class="divide-y divide-current/15 text-sm">
@@ -1539,7 +3556,7 @@
       compare: `<svg class="noun-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m7 7-3 7h6z"/><path d="m17 7-3 7h6z"/></svg>`,
       search: `<svg class="noun-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>`,
       star: `<svg class="noun-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 14.8 9 21.4 9.8 16.6 14.3 17.9 20.9 12 17.7 6.1 20.9 7.4 14.3 2.6 9.8 9.2 9 12 3"/></svg>`,
-      starFilled: `<svg class="noun-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="#F4B942" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 14.8 9 21.4 9.8 16.6 14.3 17.9 20.9 12 17.7 6.1 20.9 7.4 14.3 2.6 9.8 9.2 9 12 3"/></svg>`,
+      starFilled: `<svg class="noun-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="#F5C249" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 14.8 9 21.4 9.8 16.6 14.3 17.9 20.9 12 17.7 6.1 20.9 7.4 14.3 2.6 9.8 9.2 9 12 3"/></svg>`,
       bookmark: `<svg class="noun-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-3.8L6 22z"/></svg>`,
       cloud: `<svg class="noun-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a4.5 4.5 0 0 1-.8-8.9A5.5 5.5 0 0 1 17 8.5a4 4 0 0 1 .5 8z"/></svg>`,
       droplet: `<svg class="noun-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4.5 5.3 7 8.8 7 12a7 7 0 0 1-14 0c0-3.2 2.5-6.7 7-12z"/></svg>`,
@@ -1571,10 +3588,20 @@
     };
 
     function hydrateNounIcons(root = document) {
+      const remixMap = {
+        grid:'apps-2-line', book:'book-open-line', flask:'flask-line', quiz:'questionnaire-line',
+        settings:'settings-3-line', sliders:'equalizer-line', chevronDown:'arrow-down-s-line',
+        resetView:'refresh-line', zoomOut:'zoom-out-line', zoomIn:'zoom-in-line',
+        sparkles:'sparkling-line', dice:'dice-line', arrowRight:'arrow-right-line',
+        checkCircle:'checkbox-circle-line', alertTriangle:'alert-line', ban:'forbid-2-line',
+        handTouch:'hand-heart-line', camera:'camera-line', filePdf:'file-pdf-2-line',
+        lock:'lock-line', listCheck:'list-check-3', search:'search-line', close:'close-line'
+      };
       root.querySelectorAll('.noun-icon-slot').forEach(slot => {
         const key = slot.getAttribute('data-icon');
-        if (key && NOUN_ICONS[key]) {
-          slot.innerHTML = NOUN_ICONS[key];
+        if (key) {
+          const icon = remixMap[key] || 'sparkling-line';
+          slot.innerHTML = `<i class="ri-${icon}" aria-hidden="true"></i>`;
         }
       });
     }
@@ -1754,7 +3781,7 @@
         clearRecentBtn: '清除',
         locatePlaceholder: '快速定位特定元素...',
         resetViewBtn: '復位',
-        touchGuideTip: '提示：週期表區內支援雙指局部縮放（最低 50%），點擊右下角「復位」一鍵回原點。',
+        touchGuideTip: '提示：週期表縮放範圍為 10%–100%；請使用表格外框下方右側控制列調整。',
         compactViewBtn: '緊湊檢視',
         normalViewBtn: '標準檢視',
         exportBarHint: '需要列印或存入筆記？一鍵輸出目前溫度狀態的高畫質週期表圖鑑：',
@@ -1899,7 +3926,7 @@
         clearRecentBtn: 'Clear',
         locatePlaceholder: 'Jump to element...',
         resetViewBtn: 'Reset',
-        touchGuideTip: 'Tip: Pinch-to-zoom inside the table area (down to 50%) or tap Reset to snap back.',
+        touchGuideTip: 'Tip: Zoom from 10% to 100% using the controls below the table, aligned to the right.',
         compactViewBtn: 'Compact',
         normalViewBtn: 'Standard',
         exportBarHint: 'Save for notes or printing? Export high-resolution snapshots of the current periodic table:',
@@ -2501,7 +4528,7 @@
           const angle = (2 * Math.PI * i) / count;
           const ex = (100 + r * Math.cos(angle)).toFixed(1);
           const ey = (100 + r * Math.sin(angle)).toFixed(1);
-          electronsSVG += `<circle cx="${ex}" cy="${ey}" r="${isValence ? 4.2 : 3}" fill="${isValence ? '#F4B942' : 'currentColor'}" stroke="var(--bg-paper)" stroke-width="1"/>`;
+          electronsSVG += `<circle cx="${ex}" cy="${ey}" r="${isValence ? 4.2 : 3}" fill="${isValence ? '#F5C249' : 'currentColor'}" stroke="var(--bg-paper)" stroke-width="1"/>`;
         }
 
         ringsSVG += `
@@ -2515,7 +4542,7 @@
       return `
         <svg viewBox="0 0 200 200" class="w-36 h-36 sm:w-40 sm:h-40 mx-auto select-none">
           ${ringsSVG}
-          <circle cx="100" cy="100" r="14" fill="#F4B942" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="100" cy="100" r="14" fill="#F5C249" stroke="currentColor" stroke-width="1.8"/>
           <text x="100" y="104" text-anchor="middle" font-family="Inter" font-size="11" font-weight="900" fill="#16181D">${el.sym}</text>
         </svg>
       `;
@@ -2716,22 +4743,6 @@
         else if (mq.addListener) mq.addListener(onSysThemeChange);
       }
 
-      document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.tactile-btn');
-        if (!btn) return;
-        const circle = document.createElement('span');
-        const diameter = Math.max(btn.clientWidth, btn.clientHeight);
-        const radius = diameter / 2;
-        const rect = btn.getBoundingClientRect();
-        circle.style.width = circle.style.height = `${diameter}px`;
-        circle.style.left = `${e.clientX - rect.left - radius}px`;
-        circle.style.top = `${e.clientY - rect.top - radius}px`;
-        circle.classList.add('ripple-wave');
-        const existing = btn.querySelector('.ripple-wave');
-        if (existing) existing.remove();
-        btn.appendChild(circle);
-      });
-
       document.addEventListener('keydown', (e) => {
         if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT' && document.activeElement.tagName !== 'TEXTAREA') {
           e.preventDefault();
@@ -2782,18 +4793,26 @@
 
     function setupScrollObserver() {
       if (scrollObserver) scrollObserver.disconnect();
+      /* Visual-only once:true behavior: keep previously revealed sections visible. */
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => el.classList.add('is-visible'));
+        scrollObserver = null;
+        return;
+      }
+
       scrollObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-          }
+          if (!entry.isIntersecting) return;
+          /* once:true equivalent: reveal once, then stop observing this section. */
+          entry.target.classList.add('is-visible');
+          scrollObserver.unobserve(entry.target);
         });
-      }, { threshold: 0.06 });
+      }, { threshold: 0.01, rootMargin: `0px 0px -${Math.round(window.innerHeight * 0.68)}px 0px` });
 
-      document.querySelectorAll('.reveal-on-scroll').forEach(el => scrollObserver.observe(el));
+      document.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach(el => scrollObserver.observe(el));
     }
 
-    // Scoped Pinch-to-Zoom strictly inside #ptableViewport (0.5x to 1.8x) without zooming whole browser page
+    // Scoped Pinch-to-Zoom strictly inside #ptableViewport (0.1x to 1.0x) without zooming whole browser page
     function setupScopedPinchZoom() {
       if (pinchCleanupFn) pinchCleanupFn();
       const viewport = document.getElementById('ptableViewport');
@@ -2822,7 +4841,7 @@
           const currentDist = getDist(e.touches[0], e.touches[1]);
           if (initialDist > 0) {
             const ratio = currentDist / initialDist;
-            state.tableZoom = Math.min(1.8, Math.max(0.5, +(startZoom * ratio).toFixed(2)));
+            state.tableZoom = Math.min(1.0, Math.max(0.1, +(startZoom * ratio).toFixed(2)));
             applyTableZoom();
           }
         }
@@ -2882,9 +4901,9 @@
       const activeSec = document.getElementById(`view-${tabId}`);
       if (activeSec) {
         activeSec.classList.remove('hidden');
-        activeSec.querySelectorAll('.reveal-on-scroll').forEach(el => {
-          el.classList.remove('is-visible');
-          setTimeout(() => scrollObserver.observe(el), 25);
+        activeSec.querySelectorAll('.reveal-on-scroll:not(.is-visible)').forEach(el => {
+          if (scrollObserver) setTimeout(() => scrollObserver && scrollObserver.observe(el), 25);
+          else el.classList.add('is-visible');
         });
       }
       document.querySelectorAll('.nav-dock-btn').forEach(btn => {
@@ -2899,7 +4918,10 @@
       const indicator = document.getElementById('nav-indicator');
       const activeBtn = document.querySelector(`.nav-dock-btn[data-tab="${state.activeTab}"]`);
       if (!indicator || !activeBtn) {
-        if (indicator) indicator.style.width = '0px';
+        if (indicator) {
+          indicator.style.width = '0px';
+          indicator.style.height = '0px';
+        }
         document.querySelectorAll('.nav-dock-btn').forEach(b => b.classList.remove('is-active'));
         return;
       }
@@ -2907,8 +4929,11 @@
       document.querySelectorAll('.nav-dock-btn').forEach(b => b.classList.remove('is-active'));
       activeBtn.classList.add('is-active');
 
-      indicator.style.left = `${activeBtn.offsetLeft}px`;
+      /* 單一品牌黃膠囊完整包覆目前頁籤的圖示與文字；不為個別按鈕繪製外框。 */
       indicator.style.width = `${activeBtn.offsetWidth}px`;
+      indicator.style.height = `${activeBtn.offsetHeight}px`;
+      indicator.style.left = `${activeBtn.offsetLeft}px`;
+      indicator.style.top = `${activeBtn.offsetTop}px`;
     }
 
     // =========================================================================
@@ -2981,13 +5006,21 @@
     }
 
     function setQuickTemperature(kelvinVal) {
+      /* 視覺狀態同步：目前選中的快捷溫度使用品牌標準黃；不改變原本溫度計算流程。 */
+      document.querySelectorAll('button[onclick^="setQuickTemperature("]').forEach(button => {
+        const match = button.getAttribute('onclick')?.match(/setQuickTemperature\((\d+)\)/);
+        const selected = Boolean(match && Number(match[1]) === Number(kelvinVal));
+        button.classList.toggle('is-selected', selected);
+        button.classList.remove('bg-amber-300', 'text-zinc-950');
+        button.setAttribute('aria-pressed', String(selected));
+      });
       const slider = document.getElementById('tempSlider');
       if (slider) slider.value = kelvinVal;
       updateTemperature(kelvinVal);
     }
 
     function adjustTableZoom(delta) {
-      state.tableZoom = Math.min(1.8, Math.max(0.5, +(state.tableZoom + delta).toFixed(2)));
+      state.tableZoom = Math.min(1.0, Math.max(0.1, +(state.tableZoom + delta).toFixed(2)));
       applyTableZoom();
     }
 
@@ -3074,7 +5107,7 @@
       document.getElementById('categoryFilters').innerHTML = cats.map(c => {
         const active = state.selectedCategory === c.id;
         return `
-          <button onclick="selectCategory('${c.id}')"
+          <button onclick="selectCategory('${c.id}')" data-category="${c.id}" aria-pressed="${active}"
             class="tactile-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold border-[1.5px] ${c.style} ${active ? 'ring-2 ring-amber-400 scale-[1.03]' : 'opacity-85 hover:opacity-100'}">
             ${c.label}
           </button>
@@ -3194,7 +5227,7 @@
         }
 
         const displayName = state.lang === 'zh' ? el.zhName : el.enName;
-        const phaseIcon = phase === 'solid' ? '▦' : (phase === 'liquid' ? '💧' : '☁');
+        const phaseIcon = phase === 'solid' ? '▦' : (phase === 'liquid' ? '◉' : '○');
         const phaseTitle = phase === 'solid' ? (state.lang === 'zh' ? '固態' : 'Solid') : (phase === 'liquid' ? (state.lang === 'zh' ? '液態' : 'Liquid') : (state.lang === 'zh' ? '氣態' : 'Gas'));
         const isStarred = state.bookmarks.includes(el.z);
         const isBlindRevealed = state.blindRevealedZs && state.blindRevealedZs.has(el.z);
@@ -3474,8 +5507,8 @@
       const lines = state.bookmarks.sort((a,b) => a-b).map(z => {
         const el = ELEMENT_MAP[z];
         return state.lang === 'zh'
-          ? `★ ${el.z}. ${el.zhName} (${el.sym})：${el.zhKey}〔應用：${el.zhLife.join('、')}〕`
-          : `★ ${el.z}. ${el.enName} (${el.sym}): ${el.enKey} [Uses: ${el.enLife.join(', ')}]`;
+          ? ` ${el.z}. ${el.zhName} (${el.sym})：${el.zhKey}〔應用：${el.zhLife.join('、')}〕`
+          : ` ${el.z}. ${el.enName} (${el.sym}): ${el.enKey} [Uses: ${el.enLife.join(', ')}]`;
       });
       copyToClipboard(lines.join('\n\n'), I18N[state.lang].copiedToast);
     }
@@ -3755,7 +5788,7 @@
           equation: `${elA.sym} + ${elB.sym} → ${isZh ? '物理熔融混合可製成「合金」（無化學反應）' : 'Physical Alloy Mixture (No Chemical Reaction)'}`,
           condition: isZh ? '【不會反應】金屬與金屬之間不會形成離子鍵或共價分子，高溫熔融混合屬於物理變化' : '[No Reaction] Metals form physical alloys rather than chemical compounds',
           animType: 'glow',
-          flameColor: '#F4B942',
+          flameColor: '#F5C249',
           title: isZh ? `${elA.zhName} ＋ ${elB.zhName} → 物理混合（合金潛力）` : `${elA.enName} + ${elB.enName} → Metallic Alloy`,
           phenomenon: isZh ? '常溫下兩塊金屬接觸無明顯反應；若加熱至熔融狀態攪拌冷卻，可得到兼具兩者優點的均勻金屬固溶體。' : 'No reaction at room temperature; melting and cooling together forms a solid metallic alloy.',
           principle: isZh ? '金屬原子皆傾向失去電子形成陽離子與自由電子海，彼此之間形成金屬鍵而非化學化合。' : 'Metal atoms share delocalized electrons in metallic bonding without forming stoichiometric compounds.',
@@ -4181,7 +6214,7 @@
         [scoreBadge, streakBadge].filter(Boolean).forEach(el => {
           el.classList.remove('quiz-feedback-pop'); void el.offsetWidth; el.classList.add('quiz-feedback-pop');
         });
-        btnEl.querySelector('.opt-status-icon').textContent = '✓';
+        btnEl.querySelector('.opt-status-icon').textContent = '';
 
         if (q.targetZ && !state.quizMasteredZs.includes(q.targetZ)) {
           state.quizMasteredZs.push(q.targetZ);
@@ -4192,7 +6225,7 @@
         btnEl.classList.add('bg-rose-300', 'text-zinc-950');
         const streakBadge = document.getElementById('quizStreak')?.parentElement;
         if (streakBadge) { streakBadge.classList.remove('quiz-feedback-pop'); void streakBadge.offsetWidth; streakBadge.classList.add('quiz-feedback-pop'); }
-        btnEl.querySelector('.opt-status-icon').textContent = '✕';
+        btnEl.querySelector('.opt-status-icon').textContent = '';
 
         if (q.targetZ && !state.quizWrongZs.includes(q.targetZ)) {
           state.quizWrongZs.push(q.targetZ);
@@ -4203,7 +6236,7 @@
         q.options.forEach((opt, i) => {
           if (opt.isCorrect && allBtns[i]) {
             allBtns[i].classList.add('bg-emerald-300', 'text-zinc-950');
-            allBtns[i].querySelector('.opt-status-icon').textContent = '✓';
+            allBtns[i].querySelector('.opt-status-icon').textContent = '';
           }
         });
       }
@@ -4589,8 +6622,8 @@
       const overlay = document.createElement('div');
       overlay.className = 'theme-wipe-overlay';
       overlay.style.background = targetTheme === 'dark'
-        ? 'linear-gradient(180deg, #16181D 0%, #1F232B 96%, #F4B942 100%)'
-        : 'linear-gradient(180deg, #FAF9F6 0%, #FFFFFF 96%, #F4B942 100%)';
+        ? 'linear-gradient(180deg, #16181D 0%, #1F232B 96%, #F5C249 100%)'
+        : 'linear-gradient(180deg, #FAF9F6 0%, #FFFFFF 96%, #F5C249 100%)';
       document.body.appendChild(overlay);
 
       setTimeout(() => {
@@ -4716,15 +6749,15 @@
           titleEn: 'User Guide',
           itemsZh: [
             '週期表互動探索：點擊任意 118 個元素方格可開啟專屬手繪物理外觀圖鑑、波耳電子殼層動態模型、價電子與多變氧化態說明，以及真實生活應用範例。',
-            '局部雙指縮放與視角復位：在週期表區塊內可使用雙指縮放（最低縮小至 50% 檢視全表）或點擊右下角「復位」一鍵回到頂部與 100% 預設比例。',
-            '進階工具與匯出：點擊工具列「進階工具」可展開溫度三態模擬器、每日一元素冷知識與快速定位；週期表最下方提供一鍵匯出高畫質 JPG 與 PDF 圖鑑。',
+            '局部雙指縮放與視角復位：在週期表區塊內可使用雙指縮放（最低縮小至 10% 檢視全表）或點擊右下角「復位」一鍵回到頂部與 100% 預設比例。',
+            '每日一學：位於週期表頁面上方、搜尋工具之前，可抽換每日元素、查看冷知識、瀏覽抽卡紀錄並加入收藏。進階工具則提供溫度三態模擬器與快速定位。',
             '元素合成實驗室：嚴謹區分「已知反應」、「條件不足」與「不會反應」三種真實化學狀態，支援化學式一鍵複製與方程式係數說明。',
             '多元題型測驗與學習儀表板：支援簡單／普通／困難三級難度與多題型測驗，自動於本機記錄連續學習天數、已熟悉元素徽章與弱項分類。'
           ],
           itemsEn: [
             'Interactive Table: Tap any of the 118 tiles to open hand-drawn physical appearance sketches, animated Bohr shells, oxidation states, and daily uses.',
             'Scoped Pinch-to-Zoom & Reset: Pinch inside the table viewport (down to 50%) or tap the floating Reset button to return to top and 100% zoom.',
-            'Advanced Drawer & Bottom Export: Expand "More Tools" for the Temperature Simulator, Daily Trivia, and Quick Jump; export JPG/PDF snapshots below the table.',
+            'Daily Learning: Find the daily element card at the top of the Periodic Table tab, above search. The Advanced Drawer contains the Temperature Simulator and Quick Jump; JPG/PDF export remains below the table.',
             'Synthesis Lab: Distinguishes Known Reactions, Condition-Required Reactions, and No-Reaction pairs with one-click equation copying.',
             'Quiz & Learning Dashboard: Tracks study streaks, mastered elements, and weak categories locally across Easy, Normal, and Hard difficulties.'
           ]
@@ -4789,7 +6822,7 @@
       if (!label) return;
       if (button._copyFeedbackTimer) clearTimeout(button._copyFeedbackTimer);
       if (!button._copyOriginalLabel) button._copyOriginalLabel = label.textContent;
-      label.textContent = state.lang === 'zh' ? '已複製 ✓' : 'Copied ✓';
+      label.textContent = state.lang === 'zh' ? '已複製 ' : 'Copied ';
       button.setAttribute('aria-live', 'polite');
       button._copyFeedbackTimer = setTimeout(() => {
         if (label.isConnected) label.textContent = button._copyOriginalLabel;
@@ -4960,7 +6993,7 @@
       if (container && timed) {
         const label = document.createElement('div');
         label.className = 'text-[10px] font-black text-amber-700 dark:text-amber-300';
-        label.textContent = isZh ? '⚡ 快問快打：答題後將自動換下一題' : '⚡ Sprint: the next question appears automatically';
+        label.textContent = isZh ? ' 快問快打：答題後將自動換下一題' : ' Sprint: the next question appears automatically';
         container.prepend(label);
       }
     }
@@ -5022,7 +7055,7 @@
         const status = document.getElementById('timedQuizStatus');
         if (status) status.textContent = result;
         const container = document.getElementById('quizContainer');
-        if (container) container.innerHTML = `<div class="rounded-2xl border p-5 text-center space-y-3 bg-amber-300/15"><div class="text-3xl">🏁</div><h3 class="text-xl font-black">${isZh ? '挑戰完成' : 'Sprint Complete'}</h3><p class="font-bold">${result}</p><button onclick="startTimedQuiz()" class="tactile-btn px-4 py-2 rounded-xl border bg-amber-300 text-zinc-950 text-xs font-black">${isZh ? '再挑戰一次' : 'Try Again'}</button></div>`;
+        if (container) container.innerHTML = `<div class="rounded-2xl border p-5 text-center space-y-3 bg-amber-300/15"><div class="text-3xl"></div><h3 class="text-xl font-black">${isZh ? '挑戰完成' : 'Sprint Complete'}</h3><p class="font-bold">${result}</p><button onclick="startTimedQuiz()" class="tactile-btn px-4 py-2 rounded-xl border bg-amber-300 text-zinc-950 text-xs font-black">${isZh ? '再挑戰一次' : 'Try Again'}</button></div>`;
         if (reason === 'timeout') showToast(result);
       }
     }
@@ -5445,7 +7478,7 @@
       const button = document.getElementById('dailyBookmarkBtn');
       if (!button) return;
       const saved = state.bookmarks.includes(Number(state.dailyZ));
-      button.textContent = saved ? '★ 已收藏' : '☆ 加入收藏';
+      button.textContent = saved ? ' 已收藏' : ' 加入收藏';
       button.setAttribute('aria-pressed', String(saved));
     }
 
@@ -5678,13 +7711,13 @@
     function persistGameProfile() { persistExpandedState(); }
 
     const GAME_ACHIEVEMENTS = [
-      {id:'first-answer',name:'第一步',desc:'完成第一題正確作答',test:()=>state.quizTotalCorrect>=1,reward:5,icon:'🌱'},
-      {id:'correct-10',name:'知識新芽',desc:'累積答對 10 題',test:()=>state.quizTotalCorrect>=10,reward:8,icon:'🌿'},
-      {id:'correct-30',name:'元素學徒',desc:'累積答對 30 題',test:()=>state.quizTotalCorrect>=30,reward:15,icon:'🧪'},
-      {id:'correct-75',name:'週期探索家',desc:'累積答對 75 題',test:()=>state.quizTotalCorrect>=75,reward:25,icon:'🧭'},
-      {id:'streak-3',name:'連勝節奏',desc:'單次連勝達 3 題',test:()=>state.quizBestStreak>=3,reward:8,icon:'🔥'},
-      {id:'streak-8',name:'穩定輸出',desc:'單次連勝達 8 題',test:()=>state.quizBestStreak>=8,reward:18,icon:'⚡'},
-      {id:'speed-5',name:'反應迅速',desc:'累積 5 次在 5 秒內答對',test:()=>state.gameAnswerTimes.filter(x=>x<=5000).length>=5,reward:12,icon:'⏱️'}
+      {id:'first-answer',name:'第一步',desc:'完成第一題正確作答',test:()=>state.quizTotalCorrect>=1,reward:5,icon:'ri-seedling-line'},
+      {id:'correct-10',name:'知識新芽',desc:'累積答對 10 題',test:()=>state.quizTotalCorrect>=10,reward:8,icon:'ri-plant-line'},
+      {id:'correct-30',name:'元素學徒',desc:'累積答對 30 題',test:()=>state.quizTotalCorrect>=30,reward:15,icon:'ri-flask-line'},
+      {id:'correct-75',name:'週期探索家',desc:'累積答對 75 題',test:()=>state.quizTotalCorrect>=75,reward:25,icon:'ri-compass-3-line'},
+      {id:'streak-3',name:'連勝節奏',desc:'單次連勝達 3 題',test:()=>state.quizBestStreak>=3,reward:8,icon:'ri-flask-line'},
+      {id:'streak-8',name:'穩定輸出',desc:'單次連勝達 8 題',test:()=>state.quizBestStreak>=8,reward:18,icon:'ri-flask-line'},
+      {id:'speed-5',name:'反應迅速',desc:'累積 5 次在 5 秒內答對',test:()=>state.gameAnswerTimes.filter(x=>x<=5000).length>=5,reward:12,icon:'ri-timer-line'}
     ];
 
     function evaluateGameAchievements() {
@@ -5709,7 +7742,7 @@
       if (badgeHost) {
         badgeHost.innerHTML = GAME_ACHIEVEMENTS.map(item => {
           const got = state.gameUnlockedBadges.includes(item.id);
-          return `<div class="px-2.5 py-2 rounded-xl border text-[10px] ${got?'bg-amber-300/30':'opacity-45'}" title="${escapeHTML(item.desc)}"><div class="text-lg">${item.icon}</div><div class="font-black">${escapeHTML(item.name)}</div><div>${got?'已解鎖':`待解鎖 · +${item.reward}`}</div></div>`;
+          return `<div class="px-2.5 py-2 rounded-xl border text-[10px] ${got?'bg-amber-300/30':'opacity-45'}" title="${escapeHTML(item.desc)}"><div class="text-lg"><i class="${item.icon}" aria-hidden="true"></i></div><div class="font-black">${escapeHTML(item.name)}</div><div>${got?'已解鎖':`待解鎖 · +${item.reward}`}</div></div>`;
         }).join('');
       }
       const shop = document.getElementById('labItemShop');
@@ -5765,9 +7798,9 @@
       panel.innerHTML = `
         <div class="flex flex-wrap items-start justify-between gap-2"><div><div class="text-[10px] font-mono opacity-65">ELEMENT PERSONA · #${el.z}</div><h4 class="text-lg font-black">${el.sym} ${el.zhName}｜${escapeHTML(profile.archetype.title)}</h4></div><span class="px-2.5 py-1 rounded-full text-[10px] font-black ${owned?'bg-emerald-300 text-zinc-950':'bg-zinc-200 dark:bg-zinc-700'}">${owned?'已獲得':'尚未獲得'}</span></div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
-          <div class="p-3 rounded-xl border border-current/15 space-y-1"><b>📖 角色個性故事</b><p class="leading-relaxed opacity-85">${escapeHTML(profile.personality)}</p></div>
-          <div class="p-3 rounded-xl border border-current/15 space-y-1"><b>🧰 實驗室物品使用介紹</b><p class="font-black">${escapeHTML(profile.labItem)}</p><p class="leading-relaxed opacity-85">${escapeHTML(profile.labItemUse)}</p></div>
-          <div class="p-3 rounded-xl border border-current/15 space-y-1"><b>⚛️ 真實元素化學性質</b><p class="leading-relaxed opacity-85">${escapeHTML(profile.chemistry)}</p><p class="leading-relaxed opacity-75">應用線索：${escapeHTML(profile.application)}</p></div>
+          <div class="p-3 rounded-xl border border-current/15 space-y-1"><b> 角色個性故事</b><p class="leading-relaxed opacity-85">${escapeHTML(profile.personality)}</p></div>
+          <div class="p-3 rounded-xl border border-current/15 space-y-1"><b> 實驗室物品使用介紹</b><p class="font-black">${escapeHTML(profile.labItem)}</p><p class="leading-relaxed opacity-85">${escapeHTML(profile.labItemUse)}</p></div>
+          <div class="p-3 rounded-xl border border-current/15 space-y-1"><b> 真實元素化學性質</b><p class="leading-relaxed opacity-85">${escapeHTML(profile.chemistry)}</p><p class="leading-relaxed opacity-75">應用線索：${escapeHTML(profile.application)}</p></div>
         </div>
         <div class="flex flex-wrap gap-2"><button onclick="openElementModal(${el.z})" class="tactile-btn px-3 py-2 rounded-lg border text-xs font-bold">開啟真實元素圖鑑</button>${owned?'':`<button onclick="buyElementCharacter(${el.z})" class="tactile-btn px-4 py-2 rounded-lg border bg-amber-300 text-zinc-950 text-xs font-black">使用 ${price} 金幣兌換角色</button>`}</div>`;
       panel.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
@@ -5790,7 +7823,7 @@
         const owned = state.ownedCharacters.includes(el.z);
         const profile = getCharacterProfile(el);
         const price = getCharacterPrice(el.z);
-        return `<button onclick="openCharacterProfile(${el.z})" class="character-card ${owned?'':'is-locked'}"><div class="flex items-center justify-between gap-1"><span class="character-avatar">${owned?el.sym:'？'}</span><span class="text-[9px] font-black ${owned?'text-emerald-700 dark:text-emerald-300':'opacity-65'}">${owned?'已獲得':`🔒 ${price} 金幣`}</span></div><div class="mt-2 text-sm font-black truncate">${el.z}. ${el.zhName}</div><div class="text-[10px] font-mono opacity-70">${el.sym} · ${escapeHTML(profile.archetype.title)}</div><div class="mt-1 text-[9px] opacity-65 line-clamp-2">${escapeHTML(profile.archetype.nature)}</div></button>`;
+        return `<button onclick="openCharacterProfile(${el.z})" class="character-card ${owned?'':'is-locked'}"><div class="flex items-center justify-between gap-1"><span class="character-avatar">${owned?el.sym:'？'}</span><span class="text-[9px] font-black ${owned?'text-emerald-700 dark:text-emerald-300':'opacity-65'}">${owned?'已獲得':`<i class="ri-lock-line" aria-hidden="true"></i> ${price} 金幣`}</span></div><div class="mt-2 text-sm font-black truncate">${el.z}. ${el.zhName}</div><div class="text-[10px] font-mono opacity-70">${el.sym} · ${escapeHTML(profile.archetype.title)}</div><div class="mt-1 text-[9px] opacity-65 line-clamp-2">${escapeHTML(profile.archetype.nature)}</div></button>`;
       }).join('') || '<div class="text-xs opacity-60 p-4">沒有符合的角色。</div>';
       const progress = document.getElementById('characterAlbumProgress');
       if (progress) progress.textContent = `已獲得 ${state.ownedCharacters.length} / 118`;
@@ -5834,10 +7867,10 @@
     ];
 
     const LIFE_SCENES = [
-      {title:'🍽️ 廚房與餐桌',desc:'從食鹽、餐具、食物與飲水認識元素。',zs:[6,8,11,17,20,26,29,30]},
-      {title:'📱 3C 與電池',desc:'從晶片、連接器、電池與螢幕追蹤材料元素。',zs:[3,6,14,27,28,29,31,32,79]},
-      {title:'🩺 醫療與防災',desc:'從呼吸支持、消毒材料、影像與安全設備了解元素。',zs:[8,9,13,17,35,47,53,56]},
-      {title:'🏗️ 建築與交通',desc:'從鋼材、鋁合金、玻璃、水泥與車輛材料了解元素。',zs:[6,8,13,14,20,22,26,28,29,30,82]}
+      {title:' 廚房與餐桌',desc:'從食鹽、餐具、食物與飲水認識元素。',zs:[6,8,11,17,20,26,29,30]},
+      {title:' 3C 與電池',desc:'從晶片、連接器、電池與螢幕追蹤材料元素。',zs:[3,6,14,27,28,29,31,32,79]},
+      {title:' 醫療與防災',desc:'從呼吸支持、消毒材料、影像與安全設備了解元素。',zs:[8,9,13,17,35,47,53,56]},
+      {title:' 建築與交通',desc:'從鋼材、鋁合金、玻璃、水泥與車輛材料了解元素。',zs:[6,8,13,14,20,22,26,28,29,30,82]}
     ];
 
     function renderLearningReferenceCards() {
@@ -5965,7 +7998,7 @@
           const noReactionCard = document.createElement('div');
           noReactionCard.className = 'mt-3 rounded-xl border border-amber-400/60 bg-amber-300/10 p-3 space-y-1';
           const why = a===b ? '兩者是相同元素，單純混合不會形成新物質。' : (elA.cat==='noble'||elB.cat==='noble' ? '惰性氣體的外層電子通常已填滿，化學反應性普遍偏低。' : '在此資料庫所描述的條件下，未形成新的穩定產物。');
-          noReactionCard.innerHTML = `<div class="text-xs font-black">💡 為什麼不反應？</div><p class="text-xs leading-relaxed">${why} 可以從八隅體穩定性、常見氧化態、金屬活動性順序與反應條件思考；但「資料未收錄」不等於絕對不會反應。</p>`;
+          noReactionCard.innerHTML = `<div class="text-xs font-black"> 為什麼不反應？</div><p class="text-xs leading-relaxed">${why} 可以從八隅體穩定性、常見氧化態、金屬活動性順序與反應條件思考；但「資料未收錄」不等於絕對不會反應。</p>`;
           resultHost.appendChild(noReactionCard);
         }
       }
